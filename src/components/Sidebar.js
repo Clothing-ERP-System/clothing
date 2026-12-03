@@ -152,6 +152,8 @@ const NAV_GROUPS = [
           { name: 'Transactions', href: '/accounts/reports/transactions', icon: FileText },
           { name: 'Statements', href: '/accounts/reports/statements', icon: FileBarChart },
           { name: 'Profit & Loss', href: '/accounts/reports/profit-loss', icon: TrendingUp },
+          { name: 'Balance Sheet', href: '/accounts/reports/balance-sheet', icon: Landmark },
+          { name: 'Cash Flow', href: '/accounts/reports/cash-flow', icon: Scale },
           { name: 'Trial Balance', href: '/accounts/reports/trial-balance', icon: Landmark },
           { name: 'Income by Customer', href: '/accounts/reports/income-by-customer', icon: Users },
           { name: 'Expense by Supplier', href: '/accounts/reports/expense-by-supplier', icon: Truck },
@@ -307,11 +309,11 @@ export default function Sidebar({ isExpanded, isMobileOpen, setIsMobileOpen }) {
               !isExpanded ? 'lg:justify-center' : ''
             }`}
           >
-            <div className="w-8 h-8 rounded-xl bg-gradient-to-tr from-blue-600 via-indigo-600 to-violet-600 flex items-center justify-center text-white shadow-md shadow-indigo-500/25 group-hover:scale-105 transition-transform duration-200 shrink-0">
-              <svg className="w-4 h-4 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
-                <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/>
-              </svg>
-            </div>
+            <img
+              src="/branding/erp-dost-icon.svg"
+              alt="ERP DOST"
+              className="w-8 h-8 rounded-xl shadow-md shadow-indigo-500/25 group-hover:scale-105 transition-transform duration-200 shrink-0"
+            />
             {isExpanded && (
               <div className="truncate">
                 <div className="flex items-center gap-1.5">

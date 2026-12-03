@@ -2,7 +2,7 @@ export const BUILT_IN_ROLES = [
   'SuperAdmin', 'Administrator', 'Manager', 'GeneralManager', 'ProductionManager',
   'CuttingMaster', 'QualityInspector', 'Quality Staff', 'InventoryStorekeeper',
   'Storekeeper', 'Accountant', 'POSCashier', 'SalesOfficer', 'Sales Staff', 'HR',
-  'HROfficer', 'Production Staff',
+  'HROfficer', 'Production Staff', 'Viewer',
 ];
 
 export const ERP_MODULES = [

@@ -2,11 +2,24 @@ import { createHash, randomUUID } from 'node:crypto';
 import { mkdir, readFile, unlink, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { NextResponse } from 'next/server';
-import { authorizeUser, getAuthenticatedUser, validateCsrfToken } from '@/lib/authorization.js';
+import { authorizeUser, enforceCompanyMembership, getAuthenticatedUser, validateCsrfToken } from '@/lib/authorization.js';
 import { runInTransaction } from '@/lib/db.js';
 import { errorResponse, forbiddenResponse, fromError, notFoundResponse, successResponse } from '@/lib/api-response.js';
 import { canAccessModule } from '@/lib/role-access.js';
+import {
+  attachmentBlobTableExists,
+  deleteAttachmentBlob,
+  readAttachmentBlob,
+  saveAttachmentBlob,
+} from '@/lib/attachment-blob.js';
+import {
+  deletePrivateR2Object,
+  getR2SignedDownloadUrl,
+  isR2Configured,
+  uploadPrivateR2Object,
+} from '@/lib/r2-storage.js';
 import Attachment from '@/models/Attachment.js';
+import Company from '@/models/Company.js';
 import DesignArticle from '@/models/Design.js';
 import QualityInspection from '@/models/QualityInspection.js';
 import Supplier from '@/models/Supplier.js';
@@ -16,7 +29,8 @@ const RECORD_MODELS = {
   procurement: Supplier,
   quality: QualityInspection,
 };
-const MAX_FILE_BYTES = 10 * 1024 * 1024;
+// Vercel serverless functions enforce a 4.5 MB request/response payload ceiling.
+const MAX_FILE_BYTES = process.env.VERCEL ? 4 * 1024 * 1024 : 10 * 1024 * 1024;
 const FILE_TYPES = {
   'application/pdf': { extensions: ['.pdf'], signature: (bytes) => bytes.subarray(0, 5).toString() === '%PDF-' },
   'image/jpeg': { extensions: ['.jpg', '.jpeg'], signature: (bytes) => bytes[0] === 0xff && bytes[1] === 0xd8 && bytes[2] === 0xff },
@@ -79,13 +93,29 @@ export async function GET(request) {
     if (attachmentId) {
       const { user, response } = await getAuthenticatedUser();
       if (response) return response;
+      if (user.role === 'Viewer') {
+        const company = await Company.findOne({});
+        const membershipError = enforceCompanyMembership(user, company);
+        if (membershipError) return membershipError;
+      }
       const attachment = await Attachment.findById(attachmentId);
       if (!attachment) return notFoundResponse('Attachment not found');
       if (!await canAccessModule(user, attachment.module, 'view')) return forbiddenResponse();
       const record = await loadRecord(attachment.module, attachment.recordId);
       if (!record) return notFoundResponse('The attached business record no longer exists');
       if (!branchAllowed(user, record)) return errorResponse('You do not have access to this branch record', 403);
-      const bytes = await readFile(/*turbopackIgnore: true*/ privateFilePath(attachment.storageName));
+      if (attachment.storageProvider === 'r2' && attachment.objectKey) {
+        const signedUrl = await getR2SignedDownloadUrl(attachment.objectKey, 300);
+        return NextResponse.redirect(signedUrl, 302);
+      }
+      let bytes;
+      if (attachment.storageProvider === 'mysql') {
+        const blob = await readAttachmentBlob(null, attachment._id);
+        if (!blob || !blob.content) return notFoundResponse('Stored attachment binary not found');
+        bytes = Buffer.isBuffer(blob.content) ? blob.content : Buffer.from(blob.content);
+      } else {
+        bytes = await readFile(/*turbopackIgnore: true*/ privateFilePath(attachment.storageName));
+      }
       const actualHash = createHash('sha256').update(bytes).digest('hex');
       if (actualHash !== attachment.sha256) return errorResponse('Stored attachment integrity check failed', 503);
       const encodedName = encodeURIComponent(safeFileName(attachment.fileName));
@@ -150,6 +180,82 @@ export async function POST(request) {
     const bytes = Buffer.from(await file.arrayBuffer());
     if (bytes.length !== file.size || !type.signature(bytes)) return errorResponse('File content does not match an allowed file type', 415);
 
+    if (isR2Configured()) {
+      const uploaded = await uploadPrivateR2Object({
+        moduleName: resourceModule,
+        recordId,
+        fileName: safeFileName(file.name),
+        mimeType: file.type,
+        buffer: bytes,
+      });
+      const metadata = await runInTransaction(() => Attachment.create({
+        module: resourceModule,
+        recordId,
+        fileName: safeFileName(file.name),
+        mimeType: file.type,
+        sizeBytes: uploaded.sizeBytes,
+        storageProvider: 'r2',
+        objectKey: uploaded.objectKey,
+        storageName: uploaded.objectKey,
+        sha256: uploaded.sha256Hash,
+        uploadedBy: String(user._id),
+        uploadedByName: user.name || '',
+      }));
+      return successResponse({ attachment: publicAttachment(metadata) }, 'Attachment uploaded to Cloudflare R2', 201);
+    }
+
+    const useMysqlBlob = (await attachmentBlobTableExists(null)) || process.env.ERP_ATTACHMENT_STORAGE === 'mysql';
+    if (useMysqlBlob) {
+      const replaceId = String(formData.get('replaceAttachmentId') || '').trim();
+      const sha256Hash = createHash('sha256').update(bytes).digest('hex');
+      const metadata = await runInTransaction(async () => {
+        if (replaceId) {
+          const existing = await Attachment.findByIdForUpdate(replaceId);
+          if (existing && String(existing.module) === resourceModule && String(existing.recordId) === recordId) {
+            existing.fileName = safeFileName(file.name);
+            existing.mimeType = file.type;
+            existing.sizeBytes = bytes.length;
+            existing.storageProvider = 'mysql';
+            existing.sha256 = sha256Hash;
+            existing.uploadedBy = String(user._id);
+            existing.uploadedByName = user.name || '';
+            await existing.save();
+            await saveAttachmentBlob(null, {
+              attachmentId: existing._id,
+              mimeType: file.type,
+              bytes,
+              sha256: sha256Hash,
+            });
+            return existing;
+          }
+        }
+        const created = await Attachment.create({
+          module: resourceModule,
+          recordId,
+          fileName: safeFileName(file.name),
+          mimeType: file.type,
+          sizeBytes: bytes.length,
+          storageProvider: 'mysql',
+          storageName: randomUUID(),
+          sha256: sha256Hash,
+          uploadedBy: String(user._id),
+          uploadedByName: user.name || '',
+        });
+        await saveAttachmentBlob(null, {
+          attachmentId: created._id,
+          mimeType: file.type,
+          bytes,
+          sha256: sha256Hash,
+        });
+        return created;
+      });
+      return successResponse({ attachment: publicAttachment(metadata) }, 'Attachment saved to Railway MySQL', 201);
+    }
+
+    if (process.env.NODE_ENV === 'production') {
+      return errorResponse('Durable MySQL attachment storage table is not yet initialized.', 503);
+    }
+
     const storageName = randomUUID();
     filePath = privateFilePath(storageName);
     await mkdir(/*turbopackIgnore: true*/ storageDirectory(), { recursive: true, mode: 0o700 });
@@ -184,6 +290,11 @@ export async function DELETE(request) {
     const body = await request.json();
     const { user, response } = await getAuthenticatedUser();
     if (response) return response;
+    if (user.role === 'Viewer') {
+      const company = await Company.findOne({});
+      const membershipError = enforceCompanyMembership(user, company);
+      if (membershipError) return membershipError;
+    }
 
     // CSRF protection for state-changing attachment deletion
     const csrfError = await validateCsrfToken(request);
@@ -196,16 +307,23 @@ export async function DELETE(request) {
     if (!record) return notFoundResponse('The attached business record no longer exists');
     if (!branchAllowed(user, record)) return errorResponse('You do not have access to this branch record', 403);
 
-    const storedPath = privateFilePath(attachment.storageName);
+    const isR2 = attachment.storageProvider === 'r2' && attachment.objectKey;
+    const isMysql = attachment.storageProvider === 'mysql';
+    const storedPath = isR2 || isMysql ? null : privateFilePath(attachment.storageName);
     const removed = await runInTransaction(async () => {
       const locked = await Attachment.findByIdForUpdate(attachment._id);
       if (!locked) return false;
+      if (isMysql) await deleteAttachmentBlob(null, locked._id);
       await Attachment.deleteOne({ _id: locked._id });
       return true;
     });
     if (!removed) return notFoundResponse('Attachment not found');
     try {
-      await unlink(/*turbopackIgnore: true*/ storedPath);
+      if (isR2) {
+        await deletePrivateR2Object(attachment.objectKey);
+      } else if (storedPath) {
+        await unlink(/*turbopackIgnore: true*/ storedPath);
+      }
     } catch (error) {
       if (error.code !== 'ENOENT') {
         console.error('Attachment metadata was removed but its private file could not be deleted:', error);

@@ -3,27 +3,9 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { randomUUID } from 'node:crypto';
-import mysql from 'mysql2/promise';
+import { createIsolatedTestPool, resetIsolatedTestTables } from './helpers/isolated-test-db.js';
 
-const TEST_DB = 'clothing_erp_test_onboard';
-
-function getAdminDbConfig() {
-  return {
-    host: process.env.MYSQL_HOST || '127.0.0.1',
-    port: Number(process.env.MYSQL_PORT || 3306),
-    user: process.env.MYSQL_USER || 'root',
-    password: process.env.MYSQL_PASSWORD || '',
-  };
-}
-
-function getTestDbConfig() {
-  return {
-    ...getAdminDbConfig(),
-    database: TEST_DB,
-    waitForConnections: true,
-    connectionLimit: 5,
-  };
-}
+const ONBOARD_TABLES = ['erp_company', 'erp_account_head', 'erp_location', 'erp_audit_log'];
 
 function parsePayload(payload) {
   if (payload == null) return {};
@@ -33,13 +15,9 @@ function parsePayload(payload) {
 test('ERP DOST — ONBOARDING COMPANY PERSISTENCE & DASHBOARD RUNTIME ERROR VERIFICATION', async (t) => {
   let pool;
 
-  await t.test('1. Setup isolated MySQL 8.4 database: ' + TEST_DB, async () => {
-    const adminPool = mysql.createPool(getAdminDbConfig());
-    await adminPool.query(`DROP DATABASE IF EXISTS \`${TEST_DB}\``);
-    await adminPool.query(`CREATE DATABASE \`${TEST_DB}\``);
-    await adminPool.end();
-
-    pool = mysql.createPool(getTestDbConfig());
+  await t.test('1. Setup isolated MySQL 8.4 test tables in clothing_erp_test', async () => {
+    pool = await createIsolatedTestPool();
+    await resetIsolatedTestTables(pool, ONBOARD_TABLES);
 
     // Create required tables
     await pool.query(`CREATE TABLE erp_company (
@@ -334,7 +312,7 @@ test('ERP DOST — ONBOARDING COMPANY PERSISTENCE & DASHBOARD RUNTIME ERROR VERI
 
   await t.test('5. Persistence verification: fresh database connection, getCompanyContext, and dashboard HTTP 200 with 8 summary cards', async () => {
     // Open a fresh connection pool to simulate server restart / new request
-    const freshPool = mysql.createPool(getTestDbConfig());
+    const freshPool = await createIsolatedTestPool();
     const [rows] = await freshPool.query('SELECT payload FROM erp_company');
     assert.equal(rows.length, 1, 'Exactly one company record must exist in fresh read');
 
@@ -411,11 +389,11 @@ test('ERP DOST — ONBOARDING COMPANY PERSISTENCE & DASHBOARD RUNTIME ERROR VERI
     await freshPool.end();
   });
 
-  await t.test('6. Teardown: drop isolated test database ' + TEST_DB, async () => {
-    await pool.end();
-    const adminPool = mysql.createPool(getAdminDbConfig());
-    await adminPool.query(`DROP DATABASE IF EXISTS \`${TEST_DB}\``);
-    await adminPool.end();
+  await t.test('6. Teardown: clean up isolated test tables in clothing_erp_test', async () => {
+    if (pool) {
+      await resetIsolatedTestTables(pool, ONBOARD_TABLES);
+      await pool.end();
+    }
   });
 });
 

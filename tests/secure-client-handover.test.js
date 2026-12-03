@@ -3,10 +3,10 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { randomBytes, createHash } from 'node:crypto';
-import mysql from 'mysql2/promise';
 import { evaluatePasswordStrength } from '../src/lib/password-policy.js';
 import { hashPassword, verifyPassword, generateToken, verifyToken } from '../src/lib/auth.js';
 import { ERP_MODULES, ROLE_ACTIONS } from '../src/lib/role-definitions.js';
+import { createIsolatedTestPool, resetIsolatedTestTables } from './helpers/isolated-test-db.js';
 
 function canAccessModule(user, module, action = 'view') {
   if (!user || !module || !ROLE_ACTIONS.includes(action)) return false;
@@ -14,19 +14,7 @@ function canAccessModule(user, module, action = 'view') {
   return false;
 }
 
-const TEST_DB = 'clothing_erp_test_handover';
-
-function getTestDbConfig() {
-  return {
-    host: process.env.MYSQL_HOST || '127.0.0.1',
-    port: Number(process.env.MYSQL_PORT || 3306),
-    user: process.env.MYSQL_USER || 'root',
-    password: process.env.MYSQL_PASSWORD || '',
-    database: TEST_DB,
-    waitForConnections: true,
-    connectionLimit: 5,
-  };
-}
+const HANDOVER_TABLES = ['erp_company', 'erp_user', 'erp_audit_log', 'erp_handover_invitation'];
 
 function parseRowPayload(payload) {
   if (payload == null) return {};
@@ -41,18 +29,9 @@ test('ERP DOST — SECURE CLIENT SUPERADMIN HANDOVER SPECIFICATION TEST', async 
   let activeHandoverToken = '';
   let activeHandoverTokenHash = '';
 
-  await t.test('1. Setup isolated MySQL 8.4 database: ' + TEST_DB, async () => {
-    const adminPool = mysql.createPool({
-      host: process.env.MYSQL_HOST || '127.0.0.1',
-      port: Number(process.env.MYSQL_PORT || 3306),
-      user: process.env.MYSQL_USER || 'root',
-      password: process.env.MYSQL_PASSWORD || '',
-    });
-    await adminPool.query(`DROP DATABASE IF EXISTS \`${TEST_DB}\``);
-    await adminPool.query(`CREATE DATABASE \`${TEST_DB}\``);
-    await adminPool.end();
-
-    pool = mysql.createPool(getTestDbConfig());
+  await t.test('1. Setup isolated MySQL 8.4 test tables in clothing_erp_test', async () => {
+    pool = await createIsolatedTestPool();
+    await resetIsolatedTestTables(pool, HANDOVER_TABLES);
 
     // Create required tables
     await pool.query(`CREATE TABLE erp_company (
@@ -374,15 +353,10 @@ test('ERP DOST — SECURE CLIENT SUPERADMIN HANDOVER SPECIFICATION TEST', async 
     assert.equal(remainingActive[0].email, clientEmail, 'Active SuperAdmin must be the client');
   });
 
-  await t.test('10. Clean up isolated test database', async () => {
-    await pool.end();
-    const adminPool = mysql.createPool({
-      host: process.env.MYSQL_HOST || '127.0.0.1',
-      port: Number(process.env.MYSQL_PORT || 3306),
-      user: process.env.MYSQL_USER || 'root',
-      password: process.env.MYSQL_PASSWORD || '',
-    });
-    await adminPool.query(`DROP DATABASE IF EXISTS \`${TEST_DB}\``);
-    await adminPool.end();
+  await t.test('10. Clean up isolated test tables in clothing_erp_test', async () => {
+    if (pool) {
+      await resetIsolatedTestTables(pool, HANDOVER_TABLES);
+      await pool.end();
+    }
   });
 });

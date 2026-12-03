@@ -2,38 +2,18 @@
 
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import mysql from 'mysql2/promise';
 import { evaluatePasswordStrength } from '../src/lib/password-policy.js';
 import { hashPassword, generateToken } from '../src/lib/auth.js';
+import { createIsolatedTestPool, resetIsolatedTestTables } from './helpers/isolated-test-db.js';
 
-const TEST_DB = 'clothing_erp_test_bootstrap';
-
-function getTestDbConfig() {
-  return {
-    host: process.env.MYSQL_HOST || '127.0.0.1',
-    port: Number(process.env.MYSQL_PORT || 3306),
-    user: process.env.MYSQL_USER || 'root',
-    password: process.env.MYSQL_PASSWORD || '',
-    database: TEST_DB,
-    waitForConnections: true,
-    connectionLimit: 5,
-  };
-}
+const BOOTSTRAP_TABLES = ['erp_company', 'erp_user', 'erp_account_head', 'erp_location', 'erp_audit_log'];
 
 test('BLANK DATABASE FIRST-TIME ONBOARDING & ADMIN BOOTSTRAP TEST', async (t) => {
   let testPool;
 
   await t.test('1. Setup empty isolated test database', async () => {
-    const adminPool = mysql.createPool({
-      host: process.env.MYSQL_HOST || '127.0.0.1',
-      port: Number(process.env.MYSQL_PORT || 3306),
-      user: process.env.MYSQL_USER || 'root',
-      password: process.env.MYSQL_PASSWORD || '',
-    });
-    await adminPool.query(`CREATE DATABASE IF NOT EXISTS \`${TEST_DB}\``);
-    await adminPool.end();
-
-    testPool = mysql.createPool(getTestDbConfig());
+    testPool = await createIsolatedTestPool();
+    await resetIsolatedTestTables(testPool, BOOTSTRAP_TABLES);
 
     const tables = [
       `CREATE TABLE IF NOT EXISTS erp_company (
@@ -210,19 +190,12 @@ test('BLANK DATABASE FIRST-TIME ONBOARDING & ADMIN BOOTSTRAP TEST', async (t) =>
     assert.equal(lRows.length, 1, 'Client warehouse location saved');
   });
 
-  await t.test('5. Teardown and Cleanup of Disposable Test Database', async () => {
+  await t.test('5. Teardown and Cleanup of Disposable Test Tables', async () => {
     if (testPool) {
+      await resetIsolatedTestTables(testPool, BOOTSTRAP_TABLES);
       await testPool.end();
     }
-    const adminPool = mysql.createPool({
-      host: process.env.MYSQL_HOST || '127.0.0.1',
-      port: Number(process.env.MYSQL_PORT || 3306),
-      user: process.env.MYSQL_USER || 'root',
-      password: process.env.MYSQL_PASSWORD || '',
-    });
-    await adminPool.query(`DROP DATABASE IF EXISTS \`${TEST_DB}\``);
-    await adminPool.end();
-    assert.ok(true, `Disposable test database ${TEST_DB} cleanly dropped`);
+    assert.ok(true, 'Isolated test tables cleanly dropped from clothing_erp_test');
   });
 });
 

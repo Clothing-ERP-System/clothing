@@ -47,6 +47,8 @@ readModulesByRole['Sales Staff'] = ['crm', 'dashboard', 'pos', 'sales'];
 writeModulesByRole['Sales Staff'] = ['crm', 'pos', 'sales'];
 readModulesByRole['Quality Staff'] = readModulesByRole.QualityInspector;
 writeModulesByRole['Quality Staff'] = writeModulesByRole.QualityInspector;
+readModulesByRole.Viewer = ['dashboard'];
+writeModulesByRole.Viewer = [];
 
 export const resourceForPath = {
   '/': 'dashboard',
@@ -69,6 +71,9 @@ export const resourceForPath = {
   '/accounts/reports/transactions': 'finance',
   '/accounts/reports/statements': 'finance',
   '/accounts/reports/profit-loss': 'finance',
+  '/accounts/reports/balance-sheet': 'finance',
+  '/accounts/reports/cash-flow': 'finance',
+  '/accounts/reports/trial-balance': 'finance',
   '/accounts/reports/account-balance': 'finance',
   '/accounts/reports/income-by-customer': 'finance',
   '/accounts/reports/expense-by-supplier': 'finance',

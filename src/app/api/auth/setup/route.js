@@ -1,18 +1,29 @@
 import { randomUUID, timingSafeEqual } from 'node:crypto';
-import { pool, runInTransaction } from '@/lib/db.js';
+import { connectDB, getConfiguredDatabaseName, pool, runInTransaction } from '@/lib/db.js';
 import User from '@/models/User.js';
 import { hashPassword, generateToken, COOKIE_NAME } from '@/lib/auth.js';
 import { errorResponse, successResponse } from '@/lib/api-response.js';
 import { evaluatePasswordStrength } from '@/lib/password-policy.js';
 
+function resolveSetupToken() {
+  const primary = process.env.INITIAL_SUPERADMIN_SETUP_TOKEN;
+  const legacy = process.env.SETUP_SECRET;
+  if (primary && legacy && primary !== legacy) {
+    throw Object.assign(
+      new Error('Conflicting setup secrets configured (INITIAL_SUPERADMIN_SETUP_TOKEN vs SETUP_SECRET).'),
+      { status: 500 }
+    );
+  }
+  return primary || legacy || '';
+}
+
 export async function GET() {
   try {
+    await connectDB();
     const userCount = await User.countDocuments();
     const isSetupRequired = userCount === 0;
-    const tokenConfigured = Boolean(
-      process.env.INITIAL_SUPERADMIN_SETUP_TOKEN &&
-      process.env.INITIAL_SUPERADMIN_SETUP_TOKEN.length >= 32
-    );
+    const configuredToken = resolveSetupToken();
+    const tokenConfigured = Boolean(configuredToken && configuredToken.length >= 32);
 
     return successResponse({
       setupRequired: isSetupRequired,
@@ -28,12 +39,13 @@ export async function GET() {
 export async function POST(request) {
   let connection;
   try {
+    await connectDB();
     const body = await request.json();
     const name = String(body.name || '').trim();
     const email = String(body.email || '').trim().toLowerCase();
     const password = String(body.password || '');
     const setupToken = typeof body.setupToken === 'string' ? body.setupToken : '';
-    const configuredToken = process.env.INITIAL_SUPERADMIN_SETUP_TOKEN;
+    const configuredToken = resolveSetupToken();
     const tokenRequired = Boolean(configuredToken && configuredToken.length >= 32);
 
     if (tokenRequired) {
@@ -55,9 +67,10 @@ export async function POST(request) {
       );
     }
 
+    const dbName = getConfiguredDatabaseName();
     connection = await pool.getConnection();
     const [lockRows] = await connection.query('SELECT GET_LOCK(?, 10) AS acquired', [
-      `${process.env.MYSQL_DATABASE || 'clothing_erp'}:initial_setup`,
+      `${dbName}:initial_setup`,
     ]);
     if (lockRows[0]?.acquired !== 1) {
       return errorResponse('Workspace setup is already in progress. Try again shortly.', 409);
@@ -110,7 +123,7 @@ export async function POST(request) {
     if (connection) {
       try {
         await connection.query('SELECT RELEASE_LOCK(?)', [
-          `${process.env.MYSQL_DATABASE || 'clothing_erp'}:initial_setup`,
+          `${getConfiguredDatabaseName()}:initial_setup`,
         ]);
       } finally {
         connection.release();

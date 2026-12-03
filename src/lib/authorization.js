@@ -1,5 +1,6 @@
 import User from '@/models/User.js';
 import Role from '@/models/Role.js';
+import Company from '@/models/Company.js';
 import { getSessionUser, COOKIE_NAME } from '@/lib/auth.js';
 import { connectDB, runInTransaction } from '@/lib/db.js';
 import {
@@ -10,6 +11,12 @@ import {
 } from '@/lib/api-response.js';
 import { canAccessModule, permissionForAction } from '@/lib/role-access.js';
 import { BUILT_IN_ROLES } from '@/lib/role-definitions.js';
+import { checkCompanyMembership } from './company-isolation.js';
+
+export function enforceCompanyMembership(user, company) {
+  const result = checkCompanyMembership(user, company);
+  return result.allowed ? null : forbiddenResponse(result.reason);
+}
 
 export function publicUser(user, rolePermissions) {
   return {
@@ -17,6 +24,7 @@ export function publicUser(user, rolePermissions) {
     name: user.name || '',
     email: user.email || '',
     role: user.role || '',
+    companyId: user.companyId ? String(user.companyId) : null,
     branch: user.branch || '',
     department: user.department || '',
     permissions: Array.isArray(rolePermissions)
@@ -52,6 +60,15 @@ export async function getAuthenticatedUser() {
     return { response };
   }
 
+  if (user.passwordChangedAt && session.iat) {
+    const changedMs = new Date(user.passwordChangedAt).getTime();
+    if (Number.isFinite(changedMs) && session.iat * 1000 < changedMs - 1000) {
+      const response = unauthorizedResponse('Session expired after password change');
+      response.cookies.delete(COOKIE_NAME);
+      return { response };
+    }
+  }
+
   if (!BUILT_IN_ROLES.includes(user.role)) {
     try {
       const role = await Role.findOne({ name: user.role });
@@ -69,6 +86,12 @@ export async function getAuthenticatedUser() {
 export async function authorizeUser(module, requiredAction, checkPermission = true) {
   const { user, response } = await getAuthenticatedUser();
   if (response) return { response };
+
+  if (checkPermission && user.role === 'Viewer') {
+    const company = await Company.findOne({});
+    const membershipError = enforceCompanyMembership(user, company);
+    if (membershipError) return { response: membershipError };
+  }
 
   if (checkPermission && !await canAccessModule(user, module, requiredAction)) {
     return { response: forbiddenResponse() };

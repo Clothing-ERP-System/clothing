@@ -8,7 +8,7 @@ import AuditLog from '@/models/AuditLog.js';
 import { hashPassword } from '@/lib/auth.js';
 import { successResponse, errorResponse, fromError } from '@/lib/api-response.js';
 import { deleteRecord, pickFields, updateRecord } from '@/lib/query.js';
-import { publicUser, withAuthorization } from '@/lib/authorization.js';
+import { enforceCompanyMembership, publicUser, withAuthorization } from '@/lib/authorization.js';
 import { BUILT_IN_ROLES, ERP_MODULES, ROLE_ACTIONS } from '@/lib/role-definitions.js';
 import { evaluatePasswordStrength } from '@/lib/password-policy.js';
 
@@ -38,6 +38,10 @@ async function getAdministration(_request, user) {
     await connectDB();
     const company = (await Company.findOne({})) || {};
     if (user.role !== 'SuperAdmin') {
+      const membershipError = enforceCompanyMembership(user, company);
+      if (membershipError) {
+        return successResponse({ company: {}, users: [], masterData: {}, auditLogs: [] });
+      }
       return successResponse({ company, users: [], masterData: {}, auditLogs: [] });
     }
     const users = await User.find({}, '-password').sort({ createdAt: -1 });

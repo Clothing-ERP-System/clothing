@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 48" fill="none" role="img" aria-label="ERP DOST">
+  <rect x="2" y="4" width="40" height="40" rx="10" fill="#0F172A"/>
+  <path d="M12 16C12 13.7909 13.7909 12 16 12H28C30.2091 12 32 13.7909 32 16V18H16V22H28V26H16V30H32V32C32 34.2091 30.2091 36 28 36H16C13.7909 36 12 34.2091 12 32V16Z" fill="#14B8A6"/>
+  <path d="M29 14L34 19M34 19L29 24M34 19H23" stroke="#38BDF8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="52" y="29" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="20" font-weight="800" letter-spacing="-0.02em" fill="#0F172A">ERP <tspan fill="#0D9488">DOST</tspan></text>
+  <text x="53" y="40" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="8.5" font-weight="600" letter-spacing="0.14em" fill="#64748B">CLOTHING &amp; APPAREL SUITE</text>
+</svg>

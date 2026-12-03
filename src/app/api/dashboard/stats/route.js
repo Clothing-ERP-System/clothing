@@ -10,7 +10,8 @@ import TrimItem from '@/models/Trims.js';
 import CuttingOrder from '@/models/CuttingOrder.js';
 import AuditLog from '@/models/AuditLog.js';
 import { successResponse, fromError } from '@/lib/api-response.js';
-import { withAuthorization } from '@/lib/authorization.js';
+import { enforceCompanyMembership, withAuthorization } from '@/lib/authorization.js';
+import Company from '@/models/Company.js';
 
 const dayMilliseconds = 24 * 60 * 60 * 1000;
 
@@ -103,9 +104,12 @@ function productionTrendData(productionOrders, now = new Date()) {
   }));
 }
 
-async function getDashboardStats() {
+async function getDashboardStats(_request, user) {
   try {
     await connectDB();
+    const company = await Company.findOne({});
+    const membershipError = enforceCompanyMembership(user, company);
+    if (membershipError) return membershipError;
     const [
       salesOrders,
       posTransactions,

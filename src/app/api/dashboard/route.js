@@ -10,7 +10,7 @@ import DesignArticle from '@/models/Design.js';
 import Fabric from '@/models/Fabric.js';
 import TrimItem from '@/models/Trims.js';
 import { successResponse, errorResponse, fromError } from '@/lib/api-response.js';
-import { withAuthorization } from '@/lib/authorization.js';
+import { enforceCompanyMembership, withAuthorization } from '@/lib/authorization.js';
 import { getCompanyContext, resolveMapping } from '@/lib/accounting-mappings.js';
 import { getCurrencySymbol, formatCurrency as formatSharedCurrency } from '@/lib/currency.js';
 
@@ -213,6 +213,8 @@ async function getDashboardData(request, user) {
     }
 
     if (!company) {
+      const membershipError = enforceCompanyMembership(user, null);
+      if (membershipError) return membershipError;
       return successResponse({
         company: null,
         needsOnboarding: true,
@@ -226,6 +228,9 @@ async function getDashboardData(request, user) {
         currencySymbol: 'Rs.',
       }, 'No company is configured. Client onboarding required.');
     }
+
+    const membershipError = enforceCompanyMembership(user, company);
+    if (membershipError) return membershipError;
 
     const currency = String(company.currency || 'PKR');
     const currencySymbol = getCurrencySymbol(currency, company.currencySymbol);

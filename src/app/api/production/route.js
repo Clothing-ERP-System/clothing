@@ -171,7 +171,19 @@ async function postProduction(request, actor) {
     }
 
     if (action === 'LOG_DAILY_OUTPUT') {
-      const { orderId, piecesProduced, hoursWorked, operatorCount, efficiencyPercentage, supervisorNotes } = body;
+      const {
+        orderId,
+        piecesProduced,
+        hoursWorked,
+        operatorCount,
+        efficiencyPercentage,
+        supervisorNotes,
+        shift,
+        operatorCode,
+        samMinutes,
+        downtimeMinutes,
+        bottleneckStage,
+      } = body;
       const order = await ProductionOrder.findByIdForUpdate(orderId);
       if (!order) return errorResponse('Production Order not found', 404);
       if (order.status !== 'InProduction') {
@@ -185,7 +197,15 @@ async function postProduction(request, actor) {
       const pieces = Number(piecesProduced);
       const hours = Number(hoursWorked);
       const operators = Number(operatorCount);
-      const efficiency = Number(efficiencyPercentage);
+      const sam = Number(samMinutes || 0);
+      const downtime = Number(downtimeMinutes || 0);
+      const earnedMinutes = sam > 0 ? Number((pieces * sam).toFixed(2)) : 0;
+      const availableMinutes = operators > 0 && hours > 0 ? operators * hours * 60 : 0;
+      const computedEfficiency =
+        sam > 0 && availableMinutes > 0 && (efficiencyPercentage === undefined || efficiencyPercentage === '' || Number(efficiencyPercentage) === 0)
+          ? Math.min(100, Number(((earnedMinutes / availableMinutes) * 100).toFixed(1)))
+          : Number(efficiencyPercentage);
+      const efficiency = computedEfficiency;
       const targetQuantity = Number(order.targetQuantity);
       const completedQuantity = Number(order.completedQuantity || 0);
       const remainingQuantity = targetQuantity - completedQuantity;
@@ -196,19 +216,27 @@ async function postProduction(request, actor) {
       }
       if (!Number.isFinite(hours) || hours < 0 ||
         !Number.isInteger(operators) || operators < 0 ||
+        !Number.isFinite(downtime) || downtime < 0 ||
+        !Number.isFinite(sam) || sam < 0 ||
         !Number.isFinite(efficiency) || efficiency < 0 || efficiency > 100) {
-        return errorResponse('Hours, operator count and efficiency must be valid non-negative values; efficiency cannot exceed 100%', 400);
+        return errorResponse('Hours, operator count, SAM, downtime and efficiency must be valid non-negative values; efficiency cannot exceed 100%', 400);
       }
       order.dailyLogs = Array.isArray(order.dailyLogs) ? order.dailyLogs : [];
       order.dailyLogs.push({
         date: new Date(),
-        shift: '',
+        shift: String(shift || '').trim(),
+        operatorCode: String(operatorCode || '').trim(),
         piecesProduced: pieces,
         hoursWorked: hours,
         operatorCount: operators,
+        samMinutes: sam,
+        earnedMinutes,
+        downtimeMinutes: downtime,
+        bottleneckStage: String(bottleneckStage || '').trim(),
         efficiencyPercentage: efficiency,
         supervisorNotes: supervisorNotes || '',
       });
+      order.totalDowntimeMinutes = Number(order.totalDowntimeMinutes || 0) + downtime;
 
       order.completedQuantity = (order.completedQuantity || 0) + pieces;
       order.wipQuantity = Math.max(0, (order.targetQuantity || 0) - order.completedQuantity);
@@ -431,6 +459,14 @@ async function postProduction(request, actor) {
         return errorResponse('Complete steam ironing, barcode/tagging and polybag packing before final QC', 400);
       }
       order.finishingChecklist = Object.fromEntries(requiredChecks.map((check) => [check, true]));
+      if (body.packingDetails && typeof body.packingDetails === 'object') {
+        order.packingDetails = {
+          cartonCount: Number(body.packingDetails.cartonCount || 0),
+          piecesPerCarton: Number(body.packingDetails.piecesPerCarton || 0),
+          packingListNumber: String(body.packingDetails.packingListNumber || '').trim(),
+          buyerPackingNotes: String(body.packingDetails.buyerPackingNotes || '').trim(),
+        };
+      }
       order.finishingCompletedAt = new Date();
       order.status = 'FinalQCReady';
       await order.save();

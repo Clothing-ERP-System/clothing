@@ -1,5 +1,16 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" fill="none" role="img" aria-label="ERP DOST Icon">
-  <rect x="2" y="2" width="44" height="44" rx="12" fill="#0F172A"/>
-  <path d="M13 15C13 12.7909 14.7909 11 17 11H30C32.2091 11 34 12.7909 34 15V17.5H17.5V21.5H30V26H17.5V30.5H34V33C34 35.2091 32.2091 37 30 37H17C14.7909 37 13 35.2091 13 33V15Z" fill="#14B8A6"/>
-  <path d="M30.5 13.5L36 19M36 19L30.5 24.5M36 19H24" stroke="#38BDF8" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <defs>
+    <linearGradient id="erpdostGrad" x1="6" y1="4" x2="58" y2="60" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#4F46E5"/>
+      <stop offset="100%" stop-color="#4338CA"/>
+    </linearGradient>
+  </defs>
+  <rect x="4" y="4" width="56" height="56" rx="16" fill="url(#erpdostGrad)"/>
+  <!-- Folded fabric panel -->
+  <path d="M18 22C18 19.8 19.8 18 22 18H40L46 24V42C46 44.2 44.2 46 42 46H22C19.8 46 18 44.2 18 42V22Z" fill="#EEF2FF" fill-opacity="0.16" stroke="#FFFFFF" stroke-width="2.4" stroke-linejoin="round"/>
+  <path d="M38 18V26H46" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Running stitch seam -->
+  <path d="M23 30H35M23 36H41M23 41H31" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="3.5 3.5"/>
+  <!-- Needle eye accent -->
+  <circle cx="40.5" cy="30.5" r="2.5" fill="#A5B4FC"/>
 </svg>

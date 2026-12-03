@@ -8,7 +8,8 @@
 
 ## 2. ESLint & Production Build
 - **ESLint (`npx eslint src/ tests/`):** Exit code `0` — **0 errors, 0 warnings**.
-- **Production Build (`npm run build`):** Exit code `0` — **91/91** routes built cleanly.
+- **Production Build (`npm run build`):** Exit code `0` — **92/92** routes built cleanly (including `/icon.svg`).
 
-## 3. Responsive Browser Verification (Headless Chrome CDP)
-- Verified `/login` (`/branding/auth-hero.jpg`) and `/signup` (`/branding/signup-hero.jpg`) across `7` viewports (`1920x1080`, `1440x900`, `1366x768`, `1280x720`, `768x1024`, `390x844`, `360x640`): `0` horizontal/vertical overflow (`allNoOverflow: true`), title `"ERP DOST — Stitching Unit"`, `0` 5xx network errors.
+## 3. Responsive & Authenticated Browser Verification (Headless Chrome CDP)
+- **Public Auth Pages:** Verified `/login` (`/branding/auth-hero.jpg`) and `/signup` (`/branding/signup-hero.jpg`) across `7` viewports (`1920x1080`, `1440x900`, `1366x768`, `1280x720`, `768x1024`, `390x844`, `360x640`): `0` horizontal/vertical overflow (`allNoOverflow: true`), title `"ERP DOST — Stitching Unit"`, `0` 5xx network errors.
+- **Authenticated ERP Screens (Isolated `clothing_erp_test`):** Verified `/`, `/production` (`1440x900`), `/sales/quotations` (`768x1024`), and `/accounts/expenses` (`390x844`) with `overflowX: false`, `networkFailures: []`, and live `POST /api/auth/login` (`200`), `CREATE_SALES_QUOTATION` (`201`), `GET /api/sales`, `UPDATE_SALES_QUOTATION` (`200`), `DELETE_SALES_QUOTATION` (`200`), and `Viewer` company isolation (`403`).

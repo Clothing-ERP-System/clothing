@@ -1,5 +1,6 @@
 import { allocateSequence, connectDB } from '@/lib/db.js';
 import { Employee, AttendanceRecord, PayrollSlip } from '@/models/HR.js';
+import ProductionOrder from '@/models/ProductionOrder.js';
 import { AccountHead } from '@/models/Accounting.js';
 import AuditLog from '@/models/AuditLog.js';
 import { successResponse, errorResponse, fromError } from '@/lib/api-response.js';
@@ -127,7 +128,20 @@ async function postHr(request) {
       const emp = employeeRecord ? await Employee.findByIdForUpdate(employeeRecord._id) : null;
       if (!emp) return errorResponse('Employee not found', 404);
       if (emp.status !== 'Active') return errorResponse('Payroll cannot be generated for an inactive employee', 409);
-      const pieces = Number(piecesProduced ?? 0);
+      let pieces = Number(piecesProduced ?? 0);
+      if (emp.employmentType === 'PieceRateTailor' && (piecesProduced === undefined || piecesProduced === null || piecesProduced === '')) {
+        const orders = await ProductionOrder.find({});
+        let loggedPieces = 0;
+        for (const ord of orders) {
+          for (const log of Array.isArray(ord.dailyLogs) ? ord.dailyLogs : []) {
+            const logMonth = log.date ? new Date(log.date).toISOString().slice(0, 7) : '';
+            if (String(log.operatorCode || '').trim() === emp.employeeCode && logMonth === payrollMonth) {
+              loggedPieces += Number(log.piecesProduced || 0);
+            }
+          }
+        }
+        pieces = loggedPieces;
+      }
       const days = Number(daysWorked ?? 0);
       const overtime = Number(overtimeHours ?? 0);
       const overtimeRate = Number(body.overtimeRate ?? 0);

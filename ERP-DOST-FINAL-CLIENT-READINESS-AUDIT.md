@@ -67,7 +67,12 @@ All 48 model classes across 39 files in `src/models/` are registered in `src/lib
 `erp_account_head`, `erp_approval_policy`, `erp_approval_request`, `erp_asset`, `erp_attachment`, `erp_attendance_record`, `erp_audit_log`, `erp_calendar_event`, `erp_company`, `erp_crm_lead`, `erp_customer`, `erp_cutting_order`, `erp_design_article`, `erp_dye_job_card`, `erp_dye_recipe`, `erp_employee`, `erp_expense_record`, `erp_fabric`, `erp_grni_reconciliation`, `erp_handover_invitation`, `erp_income_record`, `erp_journal_entry`, `erp_location`, `erp_login_rate_limit`, `erp_marketing_campaign`, `erp_master_data`, `erp_password_reset_token`, `erp_payroll_slip`, `erp_pos_session`, `erp_pos_transaction`, `erp_production_order`, `erp_purchase_order`, `erp_purchase_requisition`, `erp_purchase_return`, `erp_quality_inspection`, `erp_residual_grni`, `erp_rfq`, `erp_role`, `erp_sales_order`, `erp_sales_quotation`, `erp_supplier`, `erp_supplier_invoice`, `erp_supplier_quotation`, `erp_todo`, `erp_trim_item`, `erp_user`, `erp_vehicle_trip`, `erp_warehouse_transfer`.
 
 - **Operational Table Count (Post-Migration):** `49` tables (`48` core `erp_*` tables + additive `erp_attachment_blob` `LONGBLOB` table applied on `2026-12-03` after pre-migration backup `C:\Users\DELL\erp_dost_backups\railway_pre_attachment_migration_2026-12-03T06-42-12-047Z.json`, SHA-256 `d4b93e796f18ed15ed99b846b44baa8c2fcfb12d9b6e5d9768df1e7411eaa22b`).
-- **GitHub & Vercel Status:** `main` published to `https://github.com/Clothing-ERP-System/clothing.git`; Vercel CLI is unauthenticated locally (`vercel whoami` requires OAuth login) so Vercel Production env configuration, deployment, and live production smoke tests remain pending owner Vercel CLI login / dashboard deployment.
+- **GitHub & Vercel Production Status:**
+  - **GitHub:** `https://github.com/Clothing-ERP-System/clothing.git` (`main` @ `38c1dec85139b48af6135877379979f78f105bea`)
+  - **Vercel Project:** `zainab-asghars-projects/clothing` (`prj_KeynJGdwWz6eI4o3MciCbrK8hlbB`)
+  - **Production URL:** `https://clothing-theta-ebon.vercel.app`
+  - **Deployment ID:** `dpl_7b92Tjw2JpkWQTtMqvtSc3Qds8NZ` (`READY`, `target: production`, `91/91` routes)
+  - **Production Smoke Tests:** `/`, `/login`, `/signup`, `/forgot-password`, `/reset-password`, `/branding/*` returned `200`; `/api/system/health` returned `200` (`status: connected`); `/api/auth/setup` returned `200` (`setupRequired: false`); unauthenticated `/api/auth/me`, `/api/dashboard/stats`, `/api/finance`, `/api/attachments` returned `401`; headless Chrome verified `/login` and `/signup` at `1440x900` & `390x844` with `networkFailures: []`.
 
 ---
 

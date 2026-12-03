@@ -85,3 +85,43 @@ All 48 model classes across 39 files in `src/models/` are registered in `src/lib
   - **Testing-Only (`.env.local` only, NEVER Vercel Prod):** `TEST_DATABASE_URL`, `ERP_TEST_MODE`, `ERP_TEST_EXPECTED_DB_HOST`, `ERP_TEST_EXPECTED_DB_PORT`, `ERP_TEST_EXPECTED_DB_NAME`
   - **SMTP (Optional for Password Reset Email):** `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASS`, `SMTP_SECURE`, `SMTP_FROM`, `APP_URL`
   - **Compatibility Alias:** `MYSQL_PUBLIC_URL` (must match `DATABASE_URL` if set)
+
+---
+
+## 6. Backup, Recovery & Rollback Procedure
+
+- **Pre-Migration Backup Verified in `clothing_erp_test`:**
+  - Backup File: `C:\Users\DELL\erp_dost_backups\railway_pre_attachment_migration_2026-12-03T06-42-12-047Z.json`
+  - SHA-256: `d4b93e796f18ed15ed99b846b44baa8c2fcfb12d9b6e5d9768df1e7411eaa22b`
+  - Isolated Restore Result: Restored `erp_user` (`1` row) and `erp_audit_log` (`1` row) into `clothing_erp_test` with verified SHA-256 match across `48` snapshot tables.
+- **Application Rollback:**
+  - Previous baseline commit: `43fc52aef8a96606bec54898781404ac3dee0797`
+  - Deployed application commit: `38c1dec85139b48af6135877379979f78f105bea` (`dpl_7b92Tjw2JpkWQTtMqvtSc3Qds8NZ`)
+  - To roll back Vercel without touching database records, promote a previous `READY` deployment in Vercel Dashboard (`zainab-asghars-projects/clothing`) or `git revert` on `main`. Never run `DROP TABLE` or `TRUNCATE` against `railway`.
+- **Release Tag Policy:** Tag `erp-dost-v1.0.0` is deferred until the owner completes live production sign-in, `/onboarding`, and final acceptance sign-off.
+
+---
+
+## 7. Practical ERP DOST User Guide
+
+1. **First Sign-In & Onboarding (`/login` -> `/onboarding`):**
+   - Sign in at `https://clothing-theta-ebon.vercel.app/login` with your `SuperAdmin` account.
+   - Complete the 7-step `/onboarding` wizard (Company Profile, Financial Year & Currency, Chart of Accounts, Warehouses/Locations, Tax Settings, Bank & Cash Accounts, Review).
+2. **User & Role Management (`/admin`, `/settings`):**
+   - Public `/signup` creates `Viewer` accounts (`companyId: null`) that are blocked from company data until an admin assigns their role/company/branch.
+3. **Procurement & Inventory (`/procurement/*`, `/fabric`, `/trims`, `/warehouse`):**
+   - Requisitions -> RFQ -> Supplier Quotations -> PO -> Goods Receiving (GRN) -> Supplier Invoice & GRNI Reconciliation.
+4. **Manufacturing Lifecycle (`/design`, `/dyeing`, `/cutting`, `/production`, `/quality`):**
+   - Design & BOM -> Dyeing -> Cutting Orders & Bundles -> Stitching / Daily Output -> QC Inspection -> Finishing & Packing.
+5. **Sales, POS & Accounting (`/sales`, `/pos`, `/accounts/*`, `/finance`):**
+   - Quotations -> Sales Orders / POS -> Dispatch & Invoicing -> Receipts/Payments -> Trial Balance, P&L, Balance Sheet, and Cash Flow.
+
+---
+
+## 8. Final Client Acceptance Status (Strict Separation)
+
+- **Verified:** Codebase build (`91/91` routes), ESLint (`0` errors), all `11` test suites (`158/158` passed on `clothing_erp_test`), operational `49`-table schema + `erp_attachment_blob`, backup restore in `clothing_erp_test`, Vercel Production deployment (`https://clothing-theta-ebon.vercel.app`), public/protected route smoke tests, and unauthenticated UI checks.
+- **Pending Owner UAT / Configuration:**
+  1. Authenticated `SuperAdmin` production login + `/onboarding` completion with genuine company details (`erp_company` currently `0` rows).
+  2. Optional `SMTP_*` + `APP_URL` credentials for live password-reset email delivery.
+  3. Owner acceptance sign-off before tagging `erp-dost-v1.0.0`.

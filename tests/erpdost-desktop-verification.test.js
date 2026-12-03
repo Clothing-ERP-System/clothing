@@ -223,4 +223,21 @@ test('ERP DOST Desktop — Railway, Auth, RBAC, R2 & Branding Verification', asy
       /Live database identity check failed/i
     );
   });
+
+  await t.test('11. Stitching Unit signup hero image and Sales Quotation CRUD handlers exist', () => {
+    const signupHero = path.resolve(process.cwd(), 'public', 'branding', 'signup-hero.jpg');
+    assert.equal(fs.existsSync(signupHero), true);
+    const bytes = fs.readFileSync(signupHero);
+    assert.ok(bytes.length > 0 && bytes[0] === 0xff && bytes[1] === 0xd8 && bytes[2] === 0xff);
+
+    const salesRouteSrc = fs.readFileSync(path.resolve(process.cwd(), 'src', 'app', 'api', 'sales', 'route.js'), 'utf8');
+    for (const action of [
+      'CREATE_SALES_QUOTATION',
+      'UPDATE_SALES_QUOTATION',
+      'DELETE_SALES_QUOTATION',
+      'CONVERT_SALES_QUOTATION_TO_ORDER',
+    ]) {
+      assert.ok(salesRouteSrc.includes(action), `Sales API must handle ${action}`);
+    }
+  });
 });

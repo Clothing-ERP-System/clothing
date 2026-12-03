@@ -2,8 +2,11 @@ import "./globals.css";
 import Providers from "@/components/Providers";
 
 export const metadata = {
-  title: "ERPDOST — Garment ERP",
-  description: "Garment manufacturing and business operations workspace",
+  title: "ERP DOST — Stitching Unit",
+  description: "ERP DOST — Stitching Unit: Garment manufacturing and business operations workspace",
+  icons: {
+    icon: "/branding/erp-dost-icon.svg",
+  },
 };
 
 export default function RootLayout({ children }) {

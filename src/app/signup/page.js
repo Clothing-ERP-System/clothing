@@ -58,7 +58,11 @@ export default function SignupPage() {
   };
 
   return (
-    <AuthLayout title="Create account">
+    <AuthLayout
+      title="Create account"
+      heroImage="/branding/signup-hero.jpg"
+      heroAlt="ERP DOST — Stitching Unit Textile & Tailoring Composition"
+    >
       {errorMsg && (
         <div role="alert" className="rounded-xl border border-rose-200 bg-rose-50 px-3.5 py-2.5 text-xs font-medium text-rose-700">
           {errorMsg}

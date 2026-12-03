@@ -2,6 +2,7 @@
 
 import React from 'react';
 import Link from 'next/link';
+import Image from 'next/image';
 import { usePathname } from 'next/navigation';
 import { useAuth } from '@/context/AuthContext';
 import { canAccessModule, resourceForPath } from '@/lib/role-access.js';
@@ -309,9 +310,12 @@ export default function Sidebar({ isExpanded, isMobileOpen, setIsMobileOpen }) {
               !isExpanded ? 'lg:justify-center' : ''
             }`}
           >
-            <img
+            <Image
               src="/branding/erp-dost-icon.svg"
-              alt="ERP DOST"
+              alt="ERP DOST — Stitching Unit"
+              width={32}
+              height={32}
+              unoptimized
               className="w-8 h-8 rounded-xl shadow-md shadow-indigo-500/25 group-hover:scale-105 transition-transform duration-200 shrink-0"
             />
             {isExpanded && (
@@ -325,7 +329,7 @@ export default function Sidebar({ isExpanded, isMobileOpen, setIsMobileOpen }) {
                   </span>
                 </div>
                 <p className="text-[9px] text-slate-400 font-medium tracking-wide truncate">
-                  Garment & Apparel Cloud
+                  Stitching Unit
                 </p>
               </div>
             )}

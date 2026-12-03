@@ -150,18 +150,7 @@ function resolveConnectionSettings() {
     };
   }
 
-  const password = process.env.MYSQL_PASSWORD;
-  if (password == null) {
-    throw new Error('DATABASE_URL (or MYSQL_PASSWORD) is not configured. Set it in .env.local.');
-  }
-  return {
-    host: process.env.MYSQL_HOST || '127.0.0.1',
-    port: Number(process.env.MYSQL_PORT || 3306),
-    user: requiredEnv('MYSQL_USER'),
-    password,
-    database: requiredEnv('MYSQL_DATABASE'),
-    isUrlConfigured: false,
-  };
+  throw new Error('DATABASE_URL (or MYSQL_PUBLIC_URL) is required. Localhost MySQL fallback is disabled; configure your Railway MySQL URL.');
 }
 
 function createPool() {

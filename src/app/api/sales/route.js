@@ -3,6 +3,7 @@ import Customer from '@/models/Customer.js';
 import DesignArticle from '@/models/Design.js';
 import SalesOrder from '@/models/SalesOrder.js';
 import SalesQuotation from '@/models/SalesQuotation.js';
+import Location from '@/models/Location.js';
 import { AccountHead } from '@/models/Accounting.js';
 import AuditLog from '@/models/AuditLog.js';
 import { successResponse, errorResponse, fromError } from '@/lib/api-response.js';
@@ -24,11 +25,15 @@ async function getSales(request) {
     const salesOrders = applyListQuery(await SalesOrder.find({}).sort({ createdAt: -1 }), query, {
       searchFields: ['orderNumber', 'invoiceNumber', 'customerName', 'salesRep'],
     }).items;
+    const salesQuotations = applyListQuery(await SalesQuotation.find({}).sort({ createdAt: -1 }), query, {
+      searchFields: ['quotationNumber', 'customerName', 'salesRep'],
+    }).items;
     const accounts = await AccountHead.find({}).sort({ code: 1 });
 
     return successResponse({
       customers,
       salesOrders,
+      salesQuotations,
       financialAccounts: accounts.map(({ code, name, type }) => ({ code, name, type })),
     });
   } catch (error) {
@@ -924,6 +929,123 @@ async function postSales(request) {
       return successResponse({ salesOrder: order }, 'Sales order updated');
     }
 
+    if (action === 'CREATE_SALES_QUOTATION') {
+      const items = Array.isArray(body.items) ? body.items : [];
+      if (!body.customerName || !items.length) {
+        return errorResponse('Customer name and at least one quotation item are required', 400);
+      }
+      const normalizedItems = [];
+      let subtotal = 0;
+      let totalDiscount = 0;
+      for (const rawItem of items) {
+        const qty = Number(rawItem.quantity || 0);
+        const unitPrice = Number(rawItem.unitPrice || 0);
+        const discountPercent = Number(rawItem.discountPercent || 0);
+        if (!Number.isFinite(qty) || qty <= 0 || !Number.isFinite(unitPrice) || unitPrice < 0) {
+          return errorResponse('Quotation items require positive quantity and valid unit price', 400);
+        }
+        const lineGross = qty * unitPrice;
+        const lineDisc = lineGross * (Math.max(0, Math.min(100, discountPercent)) / 100);
+        subtotal += lineGross;
+        totalDiscount += lineDisc;
+        normalizedItems.push({
+          ...rawItem,
+          quantity: qty,
+          unitPrice,
+          discountPercent,
+          lineTotal: Number((lineGross - lineDisc).toFixed(2)),
+        });
+      }
+      const grandTotal = Number((subtotal - totalDiscount).toFixed(2));
+      return await runInTransaction(async () => {
+        const seq = await allocateSequence('sales_quotation');
+        const quotationNumber = `SQ-${new Date().getUTCFullYear()}-${String(seq).padStart(4, '0')}`;
+        const quotation = await SalesQuotation.create({
+          quotationNumber,
+          customerId: body.customerId || '',
+          customerName: String(body.customerName).trim(),
+          customerTier: body.customerTier || '',
+          items: normalizedItems,
+          subtotal: Number(subtotal.toFixed(2)),
+          totalDiscount: Number(totalDiscount.toFixed(2)),
+          grandTotal,
+          validFrom: body.validFrom || null,
+          validTo: body.validTo || null,
+          salesRep: body.salesRep || '',
+          notes: body.notes || '',
+          status: ['Draft', 'Sent', 'Accepted', 'Rejected', 'Expired'].includes(body.status) ? body.status : 'Draft',
+        });
+        await AuditLog.create({
+          userName: request.user?.name || 'System',
+          action: 'CREATE',
+          module: 'Sales & Invoicing',
+          recordId: quotationNumber,
+          description: `Created sales quotation ${quotationNumber} for ${quotation.customerName} (${grandTotal})`,
+        });
+        return successResponse({ salesQuotation: quotation }, 'Sales quotation created', 201);
+      });
+    }
+
+    if (action === 'UPDATE_SALES_QUOTATION') {
+      return await runInTransaction(async () => {
+        const quotation = await SalesQuotation.findByIdForUpdate(body.quotationId);
+        if (!quotation) return errorResponse('Sales Quotation not found', 404);
+        if (quotation.status === 'Converted') {
+          return errorResponse('Converted quotations cannot be edited', 409);
+        }
+        const allowed = pickFields(body, [
+          'customerId', 'customerName', 'customerTier', 'items', 'validFrom', 'validTo', 'salesRep', 'notes', 'status',
+        ]);
+        if (Array.isArray(allowed.items)) {
+          let subtotal = 0;
+          let totalDiscount = 0;
+          for (const item of allowed.items) {
+            const qty = Number(item.quantity || 0);
+            const price = Number(item.unitPrice || 0);
+            const disc = Number(item.discountPercent || 0);
+            if (!Number.isFinite(qty) || qty <= 0 || !Number.isFinite(price) || price < 0) {
+              return errorResponse('Quotation items require positive quantity and valid unit price', 400);
+            }
+            const gross = qty * price;
+            subtotal += gross;
+            totalDiscount += gross * (Math.max(0, Math.min(100, disc)) / 100);
+          }
+          allowed.subtotal = Number(subtotal.toFixed(2));
+          allowed.totalDiscount = Number(totalDiscount.toFixed(2));
+          allowed.grandTotal = Number((subtotal - totalDiscount).toFixed(2));
+        }
+        Object.assign(quotation, allowed);
+        await quotation.save();
+        await AuditLog.create({
+          userName: request.user?.name || 'System',
+          action: 'UPDATE',
+          module: 'Sales & Invoicing',
+          recordId: quotation.quotationNumber || String(quotation._id),
+          description: `Updated sales quotation ${quotation.quotationNumber || quotation._id}`,
+        });
+        return successResponse({ salesQuotation: quotation }, 'Sales quotation updated');
+      });
+    }
+
+    if (action === 'DELETE_SALES_QUOTATION') {
+      return await runInTransaction(async () => {
+        const quotation = await SalesQuotation.findByIdForUpdate(body.quotationId);
+        if (!quotation) return errorResponse('Sales Quotation not found', 404);
+        if (quotation.status === 'Converted') {
+          return errorResponse('Converted quotations cannot be deleted', 409);
+        }
+        await SalesQuotation.deleteOne({ _id: quotation._id });
+        await AuditLog.create({
+          userName: request.user?.name || 'System',
+          action: 'DELETE',
+          module: 'Sales & Invoicing',
+          recordId: quotation.quotationNumber || String(quotation._id),
+          description: `Deleted sales quotation ${quotation.quotationNumber || quotation._id}`,
+        });
+        return successResponse({ salesQuotation: quotation }, 'Sales quotation deleted');
+      });
+    }
+
     if (action === 'CONVERT_SALES_QUOTATION_TO_ORDER') {
       return await runInTransaction(async () => {
         const quotation = await SalesQuotation.findByIdForUpdate(body.quotationId);
@@ -953,14 +1075,6 @@ async function postSales(request) {
           deliveryDueDate,
         } = body;
 
-        const normalizedWarehouse = String(warehouseLocation || '').trim();
-        if (!normalizedWarehouse) {
-          return errorResponse('Warehouse location is required for conversion', 400);
-        }
-        if (!revenueAccountCode || !receivableAccountCode) {
-          return errorResponse('Revenue and receivables accounts are required', 400);
-        }
-
         // Resolve sales accounts from company mappings
         const company = await getCompanyContext();
         const mappings = company && company.accountingMappings ? company.accountingMappings : {};
@@ -969,6 +1083,20 @@ async function postSales(request) {
           'salesReceivableAccountCode',
         ], 'sales quotation conversion');
         if (missingMappingErr) return errorResponse(missingMappingErr, 409);
+
+        const defaultLoc = await Location.findOne({ isActive: true });
+        const normalizedWarehouse = String(
+          warehouseLocation || defaultLoc?.locationCode || company?.locations?.[0]?.locationCode || ''
+        ).trim();
+        if (!normalizedWarehouse) {
+          return errorResponse('Warehouse location is required for conversion', 400);
+        }
+
+        const effectiveRevenueCode = revenueAccountCode || mappings.salesRevenueAccountCode;
+        const effectiveReceivableCode = receivableAccountCode || mappings.salesReceivableAccountCode;
+        if (!effectiveRevenueCode || !effectiveReceivableCode) {
+          return errorResponse('Revenue and receivables accounts are required', 400);
+        }
 
         const revenueResult = await resolveAndValidateMapping(mappings, 'salesRevenueAccountCode', 'Revenue');
         if (revenueResult.error) return errorResponse(revenueResult.error, 400);

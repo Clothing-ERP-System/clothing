@@ -46,6 +46,12 @@ export default function ProductionStitchingPage() {
     taggingAndBarcode: false,
     polybagPackaged: false,
   });
+  const [packingDetails, setPackingDetails] = useState({
+    cartonCount: '',
+    piecesPerCarton: '',
+    packingListNumber: '',
+    buyerPackingNotes: '',
+  });
   const [isReworkOpen, setIsReworkOpen] = useState(false);
   const [reworkForm, setReworkForm] = useState({ quantity: '', notes: '' });
   const [viewOrder, setViewOrder] = useState(null);
@@ -66,6 +72,11 @@ export default function ProductionStitchingPage() {
     hoursWorked: '',
     operatorCount: '',
     efficiencyPercentage: '',
+    shift: 'Morning',
+    operatorCode: '',
+    samMinutes: '',
+    downtimeMinutes: '',
+    bottleneckStage: '',
     supervisorNotes: '',
   });
 
@@ -199,6 +210,7 @@ export default function ProductionStitchingPage() {
           action: 'COMPLETE_FINISHING',
           orderId: selectedOrder._id,
           finishingChecklist,
+          packingDetails,
         }),
       });
       const result = await response.json();
@@ -209,6 +221,7 @@ export default function ProductionStitchingPage() {
       addToast('Finishing completed; order is ready for final QC', 'success');
       setIsFinishingOpen(false);
       setFinishingChecklist({ steamIroning: false, taggingAndBarcode: false, polybagPackaged: false });
+      setPackingDetails({ cartonCount: '', piecesPerCarton: '', packingListNumber: '', buyerPackingNotes: '' });
       await fetchData();
     } catch {
       addToast('Error completing finishing', 'error');
@@ -541,8 +554,10 @@ export default function ProductionStitchingPage() {
                       <tr className="border-b border-slate-200 bg-slate-50 text-slate-600 font-bold">
                         <th className="py-2.5 px-4">Date</th>
                         <th className="py-2.5 px-4">Shift</th>
+                        <th className="py-2.5 px-4">Operator</th>
                         <th className="py-2.5 px-4">Finished Pieces</th>
-                        <th className="py-2.5 px-4">Operators</th>
+                        <th className="py-2.5 px-4">SAM / Earned</th>
+                        <th className="py-2.5 px-4">Downtime / Bottleneck</th>
                         <th className="py-2.5 px-4">Efficiency %</th>
                         <th className="py-2.5 px-4">Supervisor Notes</th>
                       </tr>
@@ -553,9 +568,11 @@ export default function ProductionStitchingPage() {
                           <td className="py-2.5 px-4 font-mono text-slate-500">
                             {new Date(log.date).toLocaleDateString()}
                           </td>
-                          <td className="py-2.5 px-4 font-medium">{log.shift}</td>
+                          <td className="py-2.5 px-4 font-medium">{log.shift || '—'}</td>
+                          <td className="py-2.5 px-4 text-slate-600">{log.operatorCode || `${log.operatorCount} Tailors`}</td>
                           <td className="py-2.5 px-4 font-bold text-slate-900">{log.piecesProduced} pcs</td>
-                          <td className="py-2.5 px-4 text-slate-600">{log.operatorCount} Tailors</td>
+                          <td className="py-2.5 px-4 text-slate-600">{log.samMinutes ? `${log.samMinutes}m (${log.earnedMinutes || 0}m)` : '—'}</td>
+                          <td className="py-2.5 px-4 text-slate-600">{log.downtimeMinutes ? `${log.downtimeMinutes}m` : '0m'}{log.bottleneckStage ? ` • ${log.bottleneckStage}` : ''}</td>
                           <td className="py-2.5 px-4 font-bold text-emerald-600">{log.efficiencyPercentage}%</td>
                           <td className="py-2.5 px-4 text-slate-600">{log.supervisorNotes}</td>
                         </tr>
@@ -761,6 +778,50 @@ export default function ProductionStitchingPage() {
                 {label}
               </label>
             ))}
+            <div className="grid grid-cols-2 gap-3 pt-2 border-t border-slate-100">
+              <div>
+                <label className="block text-xs font-bold text-slate-700 mb-1">Carton Count</label>
+                <input
+                  type="number"
+                  min="0"
+                  value={packingDetails.cartonCount}
+                  onChange={(e) => setPackingDetails({ ...packingDetails, cartonCount: e.target.value })}
+                  placeholder="e.g. 10"
+                  className="w-full px-3 py-2 text-xs border border-slate-200 rounded-lg focus:outline-none focus:border-[#4F46E5]"
+                />
+              </div>
+              <div>
+                <label className="block text-xs font-bold text-slate-700 mb-1">Pieces / Carton</label>
+                <input
+                  type="number"
+                  min="0"
+                  value={packingDetails.piecesPerCarton}
+                  onChange={(e) => setPackingDetails({ ...packingDetails, piecesPerCarton: e.target.value })}
+                  placeholder="e.g. 24"
+                  className="w-full px-3 py-2 text-xs border border-slate-200 rounded-lg focus:outline-none focus:border-[#4F46E5]"
+                />
+              </div>
+              <div>
+                <label className="block text-xs font-bold text-slate-700 mb-1">Packing List #</label>
+                <input
+                  type="text"
+                  value={packingDetails.packingListNumber}
+                  onChange={(e) => setPackingDetails({ ...packingDetails, packingListNumber: e.target.value })}
+                  placeholder="PL-2026-001"
+                  className="w-full px-3 py-2 text-xs border border-slate-200 rounded-lg focus:outline-none focus:border-[#4F46E5]"
+                />
+              </div>
+              <div>
+                <label className="block text-xs font-bold text-slate-700 mb-1">Buyer Packing Notes</label>
+                <input
+                  type="text"
+                  value={packingDetails.buyerPackingNotes}
+                  onChange={(e) => setPackingDetails({ ...packingDetails, buyerPackingNotes: e.target.value })}
+                  placeholder="Assorted S/M/L ratio"
+                  className="w-full px-3 py-2 text-xs border border-slate-200 rounded-lg focus:outline-none focus:border-[#4F46E5]"
+                />
+              </div>
+            </div>
             <div className="flex justify-end gap-2 pt-4 border-t border-slate-100">
               <button type="button" onClick={() => setIsFinishingOpen(false)} className="px-4 py-2 text-xs font-bold text-slate-600 hover:bg-slate-100 rounded-lg">
                 Cancel
@@ -837,12 +898,72 @@ export default function ProductionStitchingPage() {
               </div>
 
               <div>
-                <label className="block text-xs font-bold text-slate-700 mb-1">Line Efficiency (%)</label>
+                <label className="block text-xs font-bold text-slate-700 mb-1">Line Efficiency (% — auto if SAM set)</label>
                 <input
                   type="number"
-                  required
                   value={outputForm.efficiencyPercentage}
                   onChange={(e) => setOutputForm({ ...outputForm, efficiencyPercentage: Number(e.target.value) })}
+                  className="w-full px-3 py-2 text-xs border border-slate-200 rounded-lg focus:outline-none focus:border-[#4F46E5]"
+                />
+              </div>
+            </div>
+
+            <div className="grid grid-cols-2 gap-4">
+              <div>
+                <label className="block text-xs font-bold text-slate-700 mb-1">Shift</label>
+                <select
+                  value={outputForm.shift}
+                  onChange={(e) => setOutputForm({ ...outputForm, shift: e.target.value })}
+                  className="w-full px-3 py-2 text-xs border border-slate-200 rounded-lg focus:outline-none focus:border-[#4F46E5] bg-white"
+                >
+                  <option value="Morning">Morning</option>
+                  <option value="Evening">Evening</option>
+                  <option value="Night">Night</option>
+                </select>
+              </div>
+              <div>
+                <label className="block text-xs font-bold text-slate-700 mb-1">Operator Code (Piece-Rate)</label>
+                <input
+                  type="text"
+                  value={outputForm.operatorCode}
+                  onChange={(e) => setOutputForm({ ...outputForm, operatorCode: e.target.value })}
+                  placeholder="EMP-2026-0001"
+                  className="w-full px-3 py-2 text-xs border border-slate-200 rounded-lg focus:outline-none focus:border-[#4F46E5]"
+                />
+              </div>
+            </div>
+
+            <div className="grid grid-cols-3 gap-3">
+              <div>
+                <label className="block text-xs font-bold text-slate-700 mb-1">SAM (min/pc)</label>
+                <input
+                  type="number"
+                  step="0.1"
+                  min="0"
+                  value={outputForm.samMinutes}
+                  onChange={(e) => setOutputForm({ ...outputForm, samMinutes: Number(e.target.value) })}
+                  placeholder="12.5"
+                  className="w-full px-3 py-2 text-xs border border-slate-200 rounded-lg focus:outline-none focus:border-[#4F46E5]"
+                />
+              </div>
+              <div>
+                <label className="block text-xs font-bold text-slate-700 mb-1">Downtime (min)</label>
+                <input
+                  type="number"
+                  min="0"
+                  value={outputForm.downtimeMinutes}
+                  onChange={(e) => setOutputForm({ ...outputForm, downtimeMinutes: Number(e.target.value) })}
+                  placeholder="0"
+                  className="w-full px-3 py-2 text-xs border border-slate-200 rounded-lg focus:outline-none focus:border-[#4F46E5]"
+                />
+              </div>
+              <div>
+                <label className="block text-xs font-bold text-slate-700 mb-1">Bottleneck Stage</label>
+                <input
+                  type="text"
+                  value={outputForm.bottleneckStage}
+                  onChange={(e) => setOutputForm({ ...outputForm, bottleneckStage: e.target.value })}
+                  placeholder="Overlock"
                   className="w-full px-3 py-2 text-xs border border-slate-200 rounded-lg focus:outline-none focus:border-[#4F46E5]"
                 />
               </div>

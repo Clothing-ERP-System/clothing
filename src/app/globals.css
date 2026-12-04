@@ -168,7 +168,7 @@ button svg,
   width: 700px;
   height: 700px;
   background: radial-gradient(ellipse at center,
-    rgba(99, 102, 241, 0.07) 0%,
+    rgba(112, 40, 228, 0.07) 0%,
     rgba(124, 58, 237, 0.04) 40%,
     transparent 70%);
   border-radius: 50%;
@@ -205,8 +205,8 @@ button svg,
   z-index: 0;
   overflow: hidden;
   background-image:
-    radial-gradient(ellipse 55% 45% at 90% 12%, rgba(129, 140, 248, 0.09) 0%, rgba(192, 132, 252, 0.04) 50%, transparent 80%),
-    radial-gradient(ellipse 60% 40% at 10% 88%, rgba(99, 102, 241, 0.08) 0%, rgba(56, 189, 248, 0.03) 50%, transparent 80%);
+    radial-gradient(ellipse 55% 45% at 90% 12%, rgba(151, 71, 255, 0.09) 0%, rgba(192, 132, 252, 0.04) 50%, transparent 80%),
+    radial-gradient(ellipse 60% 40% at 10% 88%, rgba(112, 40, 228, 0.08) 0%, rgba(56, 189, 248, 0.03) 50%, transparent 80%);
 }
 
 .erp-wave-decoration::before {
@@ -217,7 +217,7 @@ button svg,
   width: 116%;
   height: 380px;
   background: linear-gradient(180deg,
-    rgba(129, 140, 248, 0.05) 0%,
+    rgba(151, 71, 255, 0.05) 0%,
     rgba(167, 139, 250, 0.03) 50%,
     transparent 100%);
   border-radius: 40% 60% 70% 30% / 40% 50% 50% 60%;
@@ -264,17 +264,17 @@ button svg,
   right: 12%;
   width: 8px;
   height: 8px;
-  background: rgba(99, 102, 241, 0.14);
+  background: rgba(112, 40, 228, 0.14);
   border-radius: 50%;
   box-shadow:
     -60px 40px 0 rgba(167, 139, 250, 0.1),
-    -120px 80px 0 2px rgba(99, 102, 241, 0.08),
+    -120px 80px 0 2px rgba(112, 40, 228, 0.08),
     40px 120px 0 rgba(196, 181, 253, 0.12),
     -200px 160px 0 3px rgba(124, 58, 237, 0.07),
     80px 200px 0 rgba(6, 182, 212, 0.08),
     -280px 50px 0 2px rgba(244, 114, 182, 0.08),
     160px 280px 0 rgba(52, 211, 153, 0.08),
-    -40px 320px 0 2px rgba(99, 102, 241, 0.07);
+    -40px 320px 0 2px rgba(112, 40, 228, 0.07);
   animation: floralPulse 12s ease-in-out infinite;
 }
 
@@ -288,7 +288,7 @@ button svg,
   background: rgba(167, 139, 250, 0.12);
   border-radius: 50%;
   box-shadow:
-    80px -30px 0 rgba(99, 102, 241, 0.1),
+    80px -30px 0 rgba(112, 40, 228, 0.1),
     160px -90px 0 2px rgba(124, 58, 237, 0.08),
     -30px -150px 0 rgba(244, 114, 182, 0.09),
     240px -40px 0 3px rgba(6, 182, 212, 0.07),
@@ -364,15 +364,15 @@ button svg,
 
 .erp-card {
   background: #FFFFFF;
-  border: 1px solid rgba(129, 140, 248, 0.15);
+  border: 1px solid rgba(151, 71, 255, 0.15);
   border-radius: 1rem;
-  box-shadow: 0 2px 12px rgba(99, 102, 241, 0.06), 0 1px 3px rgba(15, 23, 42, 0.04);
+  box-shadow: 0 2px 12px rgba(112, 40, 228, 0.06), 0 1px 3px rgba(15, 23, 42, 0.04);
   transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
 .erp-card:hover {
-  box-shadow: 0 8px 30px rgba(99, 102, 241, 0.1), 0 2px 8px rgba(15, 23, 42, 0.05);
-  border-color: rgba(129, 140, 248, 0.25);
+  box-shadow: 0 8px 30px rgba(112, 40, 228, 0.1), 0 2px 8px rgba(15, 23, 42, 0.05);
+  border-color: rgba(151, 71, 255, 0.25);
 }
 
 /* ════════════════════════════════════════════════════════════════════════════
@@ -382,56 +382,56 @@ button svg,
 header.sticky {
   background: linear-gradient(135deg,
     rgba(255, 255, 255, 0.97) 0%,
-    rgba(238, 242, 255, 0.95) 50%,
+    rgba(243, 237, 255, 0.95) 50%,
     rgba(237, 233, 254, 0.93) 100%) !important;
   backdrop-filter: blur(20px) saturate(1.4) !important;
   -webkit-backdrop-filter: blur(20px) saturate(1.4) !important;
-  border-bottom: 1px solid rgba(129, 140, 248, 0.12) !important;
-  box-shadow: 0 1px 3px rgba(99, 102, 241, 0.04), 0 4px 12px rgba(99, 102, 241, 0.02) !important;
+  border-bottom: 1px solid rgba(151, 71, 255, 0.12) !important;
+  box-shadow: 0 1px 3px rgba(112, 40, 228, 0.04), 0 4px 12px rgba(112, 40, 228, 0.02) !important;
 }
 
 /* Search input in topbar */
 header.sticky input[type="search"] {
-  background: rgba(238, 242, 255, 0.6) !important;
-  border-color: rgba(129, 140, 248, 0.2) !important;
+  background: rgba(243, 237, 255, 0.6) !important;
+  border-color: rgba(151, 71, 255, 0.2) !important;
   border-radius: 0.75rem !important;
   transition: all 0.2s ease !important;
 }
 
 header.sticky input[type="search"]:focus {
   background: #FFFFFF !important;
-  border-color: rgba(99, 102, 241, 0.4) !important;
-  box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.08) !important;
+  border-color: rgba(112, 40, 228, 0.4) !important;
+  box-shadow: 0 0 0 4px rgba(112, 40, 228, 0.08) !important;
 }
 
 /* Topbar buttons hover */
 header.sticky button:hover {
-  background: rgba(238, 242, 255, 0.7) !important;
+  background: rgba(243, 237, 255, 0.7) !important;
 }
 
 /* Branch selector label */
 header.sticky label {
-  border-color: rgba(129, 140, 248, 0.15) !important;
+  border-color: rgba(151, 71, 255, 0.15) !important;
   background: rgba(255, 255, 255, 0.8) !important;
   border-radius: 0.625rem !important;
   transition: all 0.2s ease !important;
 }
 
 header.sticky label:hover {
-  border-color: rgba(99, 102, 241, 0.3) !important;
-  background: rgba(238, 242, 255, 0.9) !important;
+  border-color: rgba(112, 40, 228, 0.3) !important;
+  background: rgba(243, 237, 255, 0.9) !important;
 }
 
 /* Profile button in topbar */
 header.sticky .flex.items-center.gap-2.rounded-xl.border {
-  border-color: rgba(129, 140, 248, 0.15) !important;
+  border-color: rgba(151, 71, 255, 0.15) !important;
   background: rgba(255, 255, 255, 0.85) !important;
   transition: all 0.2s ease !important;
 }
 
 header.sticky .flex.items-center.gap-2.rounded-xl.border:hover {
-  border-color: rgba(99, 102, 241, 0.3) !important;
-  background: rgba(238, 242, 255, 0.9) !important;
+  border-color: rgba(112, 40, 228, 0.3) !important;
+  background: rgba(243, 237, 255, 0.9) !important;
 }
 
 /* ════════════════════════════════════════════════════════════════════════════
@@ -439,25 +439,25 @@ header.sticky .flex.items-center.gap-2.rounded-xl.border:hover {
    ════════════════════════════════════════════════════════════════════════════ */
 
 aside.fixed {
-  background: linear-gradient(180deg, #0B0F19 0%, #0F1629 50%, #0B0F19 100%) !important;
+  background: linear-gradient(180deg, #160936 0%, #1E0B47 50%, #160936 100%) !important;
 }
 
 /* Sidebar brand header gradient */
 aside.fixed > div:first-child {
-  background: linear-gradient(135deg, #0F172A 0%, #1E1B4B 60%, #312E81 100%) !important;
-  border-bottom-color: rgba(99, 102, 241, 0.15) !important;
+  background: linear-gradient(135deg, #210D50 0%, #210D50 60%, #351078 100%) !important;
+  border-bottom-color: rgba(112, 40, 228, 0.15) !important;
 }
 
 /* Active sidebar item — gradient blue-violet */
 aside.fixed a.bg-gradient-to-r {
-  background: linear-gradient(135deg, #4F46E5 0%, #6366F1 50%, #7C3AED 100%) !important;
-  box-shadow: 0 4px 15px rgba(99, 102, 241, 0.3), 0 0 0 1px rgba(129, 140, 248, 0.2) !important;
+  background: linear-gradient(135deg, #7028E4 0%, #9747FF 50%, #7C3AED 100%) !important;
+  box-shadow: 0 4px 15px rgba(112, 40, 228, 0.3), 0 0 0 1px rgba(151, 71, 255, 0.2) !important;
 }
 
 /* Sidebar footer */
 aside.fixed > div:last-child {
   background: linear-gradient(180deg, #080C14 0%, #060912 100%) !important;
-  border-top-color: rgba(99, 102, 241, 0.1) !important;
+  border-top-color: rgba(112, 40, 228, 0.1) !important;
 }
 
 /* Sidebar scrollbar */
@@ -466,37 +466,41 @@ aside.fixed ::-webkit-scrollbar-track {
 }
 
 aside.fixed ::-webkit-scrollbar-thumb {
-  background: rgba(99, 102, 241, 0.2);
+  background: rgba(112, 40, 228, 0.2);
   border-radius: 9999px;
 }
 
 aside.fixed ::-webkit-scrollbar-thumb:hover {
-  background: rgba(99, 102, 241, 0.35);
+  background: rgba(112, 40, 228, 0.35);
 }
 
 /* ════════════════════════════════════════════════════════════════════════════
    CONTENT CARDS — White cards used in all pages (bg-white rounded-2xl etc.)
    ════════════════════════════════════════════════════════════════════════════ */
 
-/* Target all white cards with borders in the main content area */
-main .bg-white {
+/* Target all white card containers in the main content area (never inputs/buttons) */
+main div.bg-white:not(.auth-card),
+main section.bg-white,
+main article.bg-white {
   background: #FFFFFF !important;
-  border-color: rgba(129, 140, 248, 0.15) !important;
+  border-color: rgba(151, 71, 255, 0.15) !important;
   box-shadow: var(--shadow-card) !important;
   position: relative;
   z-index: 1;
 }
 
-main .bg-white:hover {
+main div.bg-white:not(.auth-card):hover,
+main section.bg-white:hover,
+main article.bg-white:hover {
   box-shadow: var(--shadow-card-hover) !important;
-  border-color: rgba(129, 140, 248, 0.22) !important;
+  border-color: rgba(151, 71, 255, 0.22) !important;
 }
 
 /* Cards inside main that use border-slate-200 */
 main .border-slate-200,
 main .border-slate-200\/90,
 main .border-slate-200\/80 {
-  border-color: rgba(129, 140, 248, 0.15) !important;
+  border-color: rgba(151, 71, 255, 0.15) !important;
 }
 
 /* ════════════════════════════════════════════════════════════════════════════
@@ -510,7 +514,7 @@ main .bg-emerald-50 {
 
 /* Indigo icon bg (Production) */
 main .bg-indigo-50 {
-  background: linear-gradient(135deg, #E0E7FF 0%, #C7D2FE 100%) !important;
+  background: linear-gradient(135deg, #EDE5FF 0%, #DDD4EF 100%) !important;
 }
 
 /* Teal icon bg (Fabric) */
@@ -525,9 +529,9 @@ main .bg-sky-50 {
 
 /* Badge pills */
 main .bg-indigo-50.text-indigo-600,
-main .bg-indigo-50[class*="text-[#4F46E5]"] {
-  background: linear-gradient(135deg, #EEF2FF 0%, #E0E7FF 100%) !important;
-  border-color: rgba(99, 102, 241, 0.2) !important;
+main .bg-indigo-50[class*="text-[#7028E4]"] {
+  background: linear-gradient(135deg, #F3EDFF 0%, #EDE5FF 100%) !important;
+  border-color: rgba(112, 40, 228, 0.2) !important;
 }
 
 main .bg-teal-50.text-teal-700 {
@@ -541,28 +545,28 @@ main .bg-teal-50.text-teal-700 {
 
 /* Primary indigo buttons */
 main .bg-indigo-600,
-main [class*="bg-[#4F46E5]"] {
-  background: linear-gradient(135deg, #6366F1 0%, #4F46E5 50%, #7C3AED 100%) !important;
-  box-shadow: 0 4px 14px rgba(99, 102, 241, 0.25), 0 1px 3px rgba(99, 102, 241, 0.15) !important;
+main [class*="bg-[#7028E4]"] {
+  background: linear-gradient(135deg, #9747FF 0%, #7028E4 50%, #7C3AED 100%) !important;
+  box-shadow: 0 4px 14px rgba(112, 40, 228, 0.25), 0 1px 3px rgba(112, 40, 228, 0.15) !important;
   border: none !important;
   transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1) !important;
 }
 
 main .bg-indigo-600:hover,
-main [class*="bg-[#4F46E5]"]:hover {
-  background: linear-gradient(135deg, #4F46E5 0%, #4338CA 50%, #6D28D9 100%) !important;
-  box-shadow: 0 6px 20px rgba(99, 102, 241, 0.35), 0 2px 5px rgba(99, 102, 241, 0.2) !important;
+main [class*="bg-[#7028E4]"]:hover {
+  background: linear-gradient(135deg, #7028E4 0%, #5018B5 50%, #5018B5 100%) !important;
+  box-shadow: 0 6px 20px rgba(112, 40, 228, 0.35), 0 2px 5px rgba(112, 40, 228, 0.2) !important;
   transform: translateY(-1px);
 }
 
 /* Dark navy button */
 main .bg-slate-900 {
-  background: linear-gradient(135deg, #1E1B4B 0%, #312E81 100%) !important;
+  background: linear-gradient(135deg, #210D50 0%, #351078 100%) !important;
   box-shadow: 0 4px 14px rgba(30, 27, 75, 0.25) !important;
 }
 
 main .bg-slate-900:hover {
-  background: linear-gradient(135deg, #312E81 0%, #3730A3 100%) !important;
+  background: linear-gradient(135deg, #351078 0%, #351078 100%) !important;
   box-shadow: 0 6px 20px rgba(30, 27, 75, 0.35) !important;
 }
 
@@ -580,14 +584,14 @@ main .bg-teal-600:hover {
 /* Secondary / outline buttons */
 main button.border-slate-200,
 main a.border-slate-200 {
-  border-color: rgba(129, 140, 248, 0.2) !important;
+  border-color: rgba(151, 71, 255, 0.2) !important;
   transition: all 0.2s ease !important;
 }
 
 main button.border-slate-200:hover,
 main a.border-slate-200:hover {
-  border-color: rgba(99, 102, 241, 0.35) !important;
-  background: rgba(238, 242, 255, 0.5) !important;
+  border-color: rgba(112, 40, 228, 0.35) !important;
+  background: rgba(243, 237, 255, 0.5) !important;
 }
 
 /* ════════════════════════════════════════════════════════════════════════════
@@ -608,7 +612,7 @@ main input[type="time"],
 main input[type="week"],
 main textarea,
 main select {
-  border: 1px solid rgba(129, 140, 248, 0.2) !important;
+  border: 1px solid rgba(151, 71, 255, 0.2) !important;
   border-radius: var(--radius-input) !important;
   background: rgba(248, 250, 255, 0.5) !important;
   transition: all 0.2s ease !important;
@@ -618,8 +622,8 @@ main select {
 main input:focus,
 main textarea:focus,
 main select:focus {
-  border-color: rgba(99, 102, 241, 0.5) !important;
-  box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.08) !important;
+  border-color: rgba(112, 40, 228, 0.5) !important;
+  box-shadow: 0 0 0 3px rgba(112, 40, 228, 0.08) !important;
   background: #FFFFFF !important;
   outline: none !important;
 }
@@ -627,7 +631,7 @@ main select:focus {
 /* Form labels */
 main label {
   font-weight: 600;
-  color: #312E81;
+  color: #351078;
   font-size: 0.8125rem;
 }
 
@@ -646,14 +650,14 @@ main thead {
 }
 
 main thead th {
-  background: linear-gradient(135deg, #EEF2FF 0%, #E0E7FF 100%) !important;
-  color: #312E81 !important;
+  background: linear-gradient(135deg, #F3EDFF 0%, #EDE5FF 100%) !important;
+  color: #351078 !important;
   font-weight: 700 !important;
   font-size: 0.6875rem !important;
   text-transform: uppercase !important;
   letter-spacing: 0.05em !important;
   padding: 0.75rem 1rem !important;
-  border-bottom: 2px solid rgba(129, 140, 248, 0.15) !important;
+  border-bottom: 2px solid rgba(151, 71, 255, 0.15) !important;
   white-space: nowrap;
 }
 
@@ -667,7 +671,7 @@ main thead th:last-child {
 
 main tbody td {
   padding: 0.75rem 1rem !important;
-  border-bottom: 1px solid rgba(129, 140, 248, 0.08) !important;
+  border-bottom: 1px solid rgba(151, 71, 255, 0.08) !important;
   font-size: 0.8125rem !important;
   color: #334155 !important;
   vertical-align: middle;
@@ -678,7 +682,7 @@ main tbody tr {
 }
 
 main tbody tr:hover {
-  background: rgba(238, 242, 255, 0.4) !important;
+  background: rgba(243, 237, 255, 0.4) !important;
 }
 
 main tbody tr:last-child td {
@@ -691,9 +695,9 @@ main tbody tr:last-child td {
 
 /* Tab buttons - common pattern in the codebase: button with bg color for active tab */
 main .bg-indigo-600.text-white[class*="rounded"],
-main [class*="bg-[#4F46E5]"].text-white[class*="rounded"] {
-  background: linear-gradient(135deg, #6366F1 0%, #4F46E5 100%) !important;
-  box-shadow: 0 2px 8px rgba(99, 102, 241, 0.25) !important;
+main [class*="bg-[#7028E4]"].text-white[class*="rounded"] {
+  background: linear-gradient(135deg, #9747FF 0%, #7028E4 100%) !important;
+  box-shadow: 0 2px 8px rgba(112, 40, 228, 0.25) !important;
 }
 
 /* Inactive tab buttons */
@@ -726,15 +730,15 @@ main .bg-slate-50:hover {
 
 /* Modal card */
 .fixed.inset-0.z-50 > div:not(.pointer-events-none) {
-  border: 1px solid rgba(129, 140, 248, 0.15) !important;
-  box-shadow: 0 25px 50px -12px rgba(15, 23, 42, 0.25), 0 12px 40px rgba(99, 102, 241, 0.08) !important;
+  border: 1px solid rgba(151, 71, 255, 0.15) !important;
+  box-shadow: 0 25px 50px -12px rgba(15, 23, 42, 0.25), 0 12px 40px rgba(112, 40, 228, 0.08) !important;
 }
 
 /* Modal header */
 .fixed.inset-0.z-50 [class*="bg-[#F8FAFC]"],
 .fixed.inset-0.z-50 .border-b.border-slate-100 {
-  background: linear-gradient(135deg, #F8FAFF 0%, #EEF2FF 100%) !important;
-  border-bottom-color: rgba(129, 140, 248, 0.12) !important;
+  background: linear-gradient(135deg, #F8FAFF 0%, #F3EDFF 100%) !important;
+  border-bottom-color: rgba(151, 71, 255, 0.12) !important;
 }
 
 /* ════════════════════════════════════════════════════════════════════════════
@@ -742,13 +746,13 @@ main .bg-slate-50:hover {
    ════════════════════════════════════════════════════════════════════════════ */
 
 header .absolute.right-0.top-12.z-50 {
-  border: 1px solid rgba(129, 140, 248, 0.15) !important;
-  box-shadow: 0 20px 40px rgba(15, 23, 42, 0.12), 0 8px 20px rgba(99, 102, 241, 0.06) !important;
+  border: 1px solid rgba(151, 71, 255, 0.15) !important;
+  box-shadow: 0 20px 40px rgba(15, 23, 42, 0.12), 0 8px 20px rgba(112, 40, 228, 0.06) !important;
   border-radius: 1rem !important;
 }
 
 header .absolute.right-0.top-12.z-50 .border-b {
-  border-color: rgba(129, 140, 248, 0.1) !important;
+  border-color: rgba(151, 71, 255, 0.1) !important;
 }
 
 /* ════════════════════════════════════════════════════════════════════════════
@@ -784,24 +788,24 @@ main .bg-sky-100 {
 
 /* Production bar chart bars */
 main .bg-indigo-600.rounded-t-xl {
-  background: linear-gradient(180deg, #6366F1 0%, #4F46E5 50%, #7C3AED 100%) !important;
-  box-shadow: 0 -2px 8px rgba(99, 102, 241, 0.2) !important;
+  background: linear-gradient(180deg, #9747FF 0%, #7028E4 50%, #7C3AED 100%) !important;
+  box-shadow: 0 -2px 8px rgba(112, 40, 228, 0.2) !important;
 }
 
 main .bg-indigo-600.rounded-t-xl:hover,
 main .group:hover .bg-indigo-600.rounded-t-xl,
 main .group-hover\:bg-indigo-700 {
-  background: linear-gradient(180deg, #818CF8 0%, #6366F1 50%, #8B5CF6 100%) !important;
+  background: linear-gradient(180deg, #9747FF 0%, #9747FF 50%, #9747FF 100%) !important;
 }
 
 /* Bar chart base */
 main .bg-slate-100.rounded-t-xl {
-  background: rgba(238, 242, 255, 0.6) !important;
+  background: rgba(243, 237, 255, 0.6) !important;
 }
 
 /* Legend color swatch */
 main .bg-indigo-600.w-3.h-3 {
-  background: linear-gradient(135deg, #6366F1 0%, #7C3AED 100%) !important;
+  background: linear-gradient(135deg, #9747FF 0%, #7C3AED 100%) !important;
   border-radius: 4px !important;
 }
 
@@ -815,9 +819,9 @@ main .bg-slate-200.w-3.h-3 {
    ════════════════════════════════════════════════════════════════════════════ */
 
 main .bg-gradient-to-r.from-indigo-900 {
-  background: linear-gradient(135deg, #1E1B4B 0%, #312E81 35%, #3730A3 70%, #1E1B4B 100%) !important;
-  border: 1px solid rgba(129, 140, 248, 0.15) !important;
-  box-shadow: 0 8px 30px rgba(30, 27, 75, 0.3), 0 0 0 1px rgba(129, 140, 248, 0.1) inset !important;
+  background: linear-gradient(135deg, #210D50 0%, #351078 35%, #351078 70%, #210D50 100%) !important;
+  border: 1px solid rgba(151, 71, 255, 0.15) !important;
+  box-shadow: 0 8px 30px rgba(30, 27, 75, 0.3), 0 0 0 1px rgba(151, 71, 255, 0.1) inset !important;
 }
 
 /* Glassmorphism cards inside dark banners */
@@ -842,21 +846,21 @@ main .hover\:bg-white\/20:hover {
 
 /* Items with bg-slate-50 inside cards */
 main .bg-slate-50 {
-  background: rgba(238, 242, 255, 0.4) !important;
-  border-color: rgba(129, 140, 248, 0.12) !important;
+  background: rgba(243, 237, 255, 0.4) !important;
+  border-color: rgba(151, 71, 255, 0.12) !important;
 }
 
 /* Divider lines inside cards */
 main .border-t.border-slate-100 {
-  border-color: rgba(129, 140, 248, 0.1) !important;
+  border-color: rgba(151, 71, 255, 0.1) !important;
 }
 
 main .border-b.border-slate-100 {
-  border-color: rgba(129, 140, 248, 0.1) !important;
+  border-color: rgba(151, 71, 255, 0.1) !important;
 }
 
 main .divide-slate-100 > * + * {
-  border-color: rgba(129, 140, 248, 0.08) !important;
+  border-color: rgba(151, 71, 255, 0.08) !important;
 }
 
 /* ════════════════════════════════════════════════════════════════════════════
@@ -866,8 +870,8 @@ main .divide-slate-100 > * + * {
 .fixed.top-20.right-4 > div,
 .fixed.top-20.right-6 > div {
   border-radius: 0 0.75rem 0.75rem 0 !important;
-  box-shadow: 0 8px 30px rgba(15, 23, 42, 0.1), 0 4px 12px rgba(99, 102, 241, 0.05) !important;
-  border-color: rgba(129, 140, 248, 0.1) !important;
+  box-shadow: 0 8px 30px rgba(15, 23, 42, 0.1), 0 4px 12px rgba(112, 40, 228, 0.05) !important;
+  border-color: rgba(151, 71, 255, 0.1) !important;
 }
 
 /* ════════════════════════════════════════════════════════════════════════════
@@ -876,7 +880,7 @@ main .divide-slate-100 > * + * {
 
 /* Empty state icons */
 main .text-slate-300 {
-  color: rgba(129, 140, 248, 0.35) !important;
+  color: rgba(151, 71, 255, 0.35) !important;
 }
 
 /* ════════════════════════════════════════════════════════════════════════════
@@ -885,16 +889,16 @@ main .text-slate-300 {
 
 /* Headings in main content */
 main h1 {
-  color: #1E1B4B !important;
+  color: #210D50 !important;
   letter-spacing: -0.025em;
 }
 
 main h2 {
-  color: #1E1B4B !important;
+  color: #210D50 !important;
 }
 
 main h3 {
-  color: #312E81 !important;
+  color: #351078 !important;
 }
 
 /* Muted text uses indigo tone */
@@ -904,11 +908,11 @@ main .text-slate-500 {
 
 /* Links & accent text */
 main .text-indigo-600 {
-  color: #6366F1 !important;
+  color: #9747FF !important;
 }
 
 main .text-indigo-700 {
-  color: #4F46E5 !important;
+  color: #7028E4 !important;
 }
 
 /* ════════════════════════════════════════════════════════════════════════════
@@ -918,9 +922,9 @@ main .text-indigo-700 {
 .skeleton-shimmer {
   background: linear-gradient(
     90deg,
-    rgba(238, 242, 255, 0.5) 0%,
+    rgba(243, 237, 255, 0.5) 0%,
     rgba(199, 210, 254, 0.3) 50%,
-    rgba(238, 242, 255, 0.5) 100%
+    rgba(243, 237, 255, 0.5) 100%
   );
   background-size: 200% 100%;
   animation: shimmer 1.5s ease-in-out infinite;
@@ -933,7 +937,7 @@ main .text-indigo-700 {
 
 main.bg-slate-950,
 .bg-slate-950 {
-  background: linear-gradient(135deg, #0B0F19 0%, #1E1B4B 50%, #0B0F19 100%) !important;
+  background: linear-gradient(135deg, #160936 0%, #210D50 50%, #160936 100%) !important;
 }
 
 /* ════════════════════════════════════════════════════════════════════════════
@@ -957,7 +961,7 @@ main a:not(.bg-indigo-600):not(.bg-teal-600):not(.bg-slate-900) {
 
 /* Interactive text links */
 main .text-indigo-600:hover {
-  color: #4F46E5 !important;
+  color: #7028E4 !important;
 }
 
 /* ════════════════════════════════════════════════════════════════════════════
@@ -969,14 +973,14 @@ main .text-indigo-600:hover {
   height: 6px;
 }
 ::-webkit-scrollbar-track {
-  background: rgba(238, 242, 255, 0.5);
+  background: rgba(243, 237, 255, 0.5);
 }
 ::-webkit-scrollbar-thumb {
-  background: rgba(129, 140, 248, 0.25);
+  background: rgba(151, 71, 255, 0.25);
   border-radius: 9999px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: rgba(99, 102, 241, 0.4);
+  background: rgba(112, 40, 228, 0.4);
 }
 
 /* ════════════════════════════════════════════════════════════════════════════
@@ -984,7 +988,7 @@ main .text-indigo-600:hover {
    ════════════════════════════════════════════════════════════════════════════ */
 
 @media (max-width: 640px) {
-  main .bg-white {
+  main .bg-white:not(.auth-card) {
     border-radius: 0.75rem !important;
   }
 
@@ -1027,13 +1031,13 @@ main .text-indigo-600:hover {
    ════════════════════════════════════════════════════════════════════════════ */
 
 ::selection {
-  background: rgba(99, 102, 241, 0.2);
-  color: #1E1B4B;
+  background: rgba(112, 40, 228, 0.2);
+  color: #210D50;
 }
 
 ::-moz-selection {
-  background: rgba(99, 102, 241, 0.2);
-  color: #1E1B4B;
+  background: rgba(112, 40, 228, 0.2);
+  color: #210D50;
 }
 
 /* ════════════════════════════════════════════════════════════════════════════
@@ -1041,12 +1045,12 @@ main .text-indigo-600:hover {
    ════════════════════════════════════════════════════════════════════════════ */
 
 main.relative.grid.min-h-screen.overflow-hidden.bg-slate-950 {
-  background: linear-gradient(160deg, #0B0F19 0%, #1E1B4B 40%, #312E81 60%, #0B0F19 100%) !important;
+  background: linear-gradient(160deg, #160936 0%, #210D50 40%, #351078 60%, #160936 100%) !important;
 }
 
 /* Login gradient blobs */
 main .bg-indigo-600\/20 {
-  background: radial-gradient(circle, rgba(99, 102, 241, 0.25) 0%, rgba(124, 58, 237, 0.15) 50%, transparent 70%) !important;
+  background: radial-gradient(circle, rgba(112, 40, 228, 0.25) 0%, rgba(124, 58, 237, 0.15) 50%, transparent 70%) !important;
 }
 
 main .bg-violet-600\/15 {
@@ -1055,34 +1059,34 @@ main .bg-violet-600\/15 {
 
 /* Login left panel gradient */
 main .bg-gradient-to-br.from-indigo-700 {
-  background: linear-gradient(135deg, #4338CA 0%, #3730A3 40%, #1E1B4B 100%) !important;
+  background: linear-gradient(135deg, #5018B5 0%, #351078 40%, #210D50 100%) !important;
 }
 
 /* Login form card */
 main .bg-white.shadow-2xl {
-  box-shadow: 0 25px 50px -12px rgba(15, 23, 42, 0.4), 0 0 0 1px rgba(129, 140, 248, 0.1) !important;
+  box-shadow: 0 25px 50px -12px rgba(15, 23, 42, 0.4), 0 0 0 1px rgba(151, 71, 255, 0.1) !important;
 }
 
 /* Login button */
 main .bg-indigo-600.shadow-lg {
-  background: linear-gradient(135deg, #6366F1 0%, #4F46E5 50%, #7C3AED 100%) !important;
-  box-shadow: 0 8px 25px rgba(99, 102, 241, 0.35) !important;
+  background: linear-gradient(135deg, #9747FF 0%, #7028E4 50%, #7C3AED 100%) !important;
+  box-shadow: 0 8px 25px rgba(112, 40, 228, 0.35) !important;
 }
 
 main .bg-indigo-600.shadow-lg:hover {
-  background: linear-gradient(135deg, #4F46E5 0%, #4338CA 50%, #6D28D9 100%) !important;
-  box-shadow: 0 10px 30px rgba(99, 102, 241, 0.45) !important;
+  background: linear-gradient(135deg, #7028E4 0%, #5018B5 50%, #5018B5 100%) !important;
+  box-shadow: 0 10px 30px rgba(112, 40, 228, 0.45) !important;
 }
 
 /* Login form inputs */
 main input.border-slate-200.bg-white {
-  border-color: rgba(129, 140, 248, 0.2) !important;
+  border-color: rgba(151, 71, 255, 0.2) !important;
   transition: all 0.2s ease !important;
 }
 
 main input.border-slate-200.bg-white:focus {
-  border-color: rgba(99, 102, 241, 0.5) !important;
-  box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.08) !important;
+  border-color: rgba(112, 40, 228, 0.5) !important;
+  box-shadow: 0 0 0 4px rgba(112, 40, 228, 0.08) !important;
 }
 
 /* ════════════════════════════════════════════════════════════════════════════
@@ -1090,8 +1094,8 @@ main input.border-slate-200.bg-white:focus {
    ════════════════════════════════════════════════════════════════════════════ */
 
 main .bg-gradient-to-br.from-slate-950 {
-  background: linear-gradient(135deg, #1E1B4B 0%, #312E81 40%, #3730A3 70%, #1E1B4B 100%) !important;
-  box-shadow: 0 8px 30px rgba(30, 27, 75, 0.3), 0 0 0 1px rgba(129, 140, 248, 0.1) inset !important;
+  background: linear-gradient(135deg, #210D50 0%, #351078 40%, #351078 70%, #210D50 100%) !important;
+  box-shadow: 0 8px 30px rgba(30, 27, 75, 0.3), 0 0 0 1px rgba(151, 71, 255, 0.1) inset !important;
 }
 
 /* Settings page service cards */
@@ -1106,21 +1110,21 @@ main .bg-white\/10[class*="rounded"] {
 
 /* Hover border color transitions for cards */
 main .hover\:border-indigo-300:hover {
-  border-color: rgba(129, 140, 248, 0.35) !important;
+  border-color: rgba(151, 71, 255, 0.35) !important;
 }
 
 main .hover\:border-indigo-200:hover {
-  border-color: rgba(129, 140, 248, 0.3) !important;
+  border-color: rgba(151, 71, 255, 0.3) !important;
 }
 
 /* Focus rings matching the new theme */
 main .focus\:ring-indigo-500\/10:focus,
 main .focus\:ring-4:focus {
-  box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.1) !important;
+  box-shadow: 0 0 0 3px rgba(112, 40, 228, 0.1) !important;
 }
 
 main .focus\:border-indigo-300:focus {
-  border-color: rgba(99, 102, 241, 0.4) !important;
+  border-color: rgba(112, 40, 228, 0.4) !important;
 }
 
 /* ════════════════════════════════════════════════════════════════════════════
@@ -1129,7 +1133,7 @@ main .focus\:border-indigo-300:focus {
 
 /* Purple gradient badge pills */
 main .bg-indigo-500\/30 {
-  background: rgba(99, 102, 241, 0.25) !important;
+  background: rgba(112, 40, 228, 0.25) !important;
 }
 
 /* Emerald badge in sidebar */
@@ -1142,7 +1146,7 @@ main .bg-emerald-500\/20 {
    ════════════════════════════════════════════════════════════════════════════ */
 
 main .bg-slate-900.text-white.font-mono {
-  background: linear-gradient(135deg, #1E1B4B 0%, #312E81 100%) !important;
+  background: linear-gradient(135deg, #210D50 0%, #351078 100%) !important;
 }
 
 /* ════════════════════════════════════════════════════════════════════════════
@@ -1150,15 +1154,15 @@ main .bg-slate-900.text-white.font-mono {
    ════════════════════════════════════════════════════════════════════════════ */
 
 main .border-t.border-slate-200 {
-  border-color: rgba(129, 140, 248, 0.12) !important;
+  border-color: rgba(151, 71, 255, 0.12) !important;
 }
 
 main .border-b.border-slate-200 {
-  border-color: rgba(129, 140, 248, 0.12) !important;
+  border-color: rgba(151, 71, 255, 0.12) !important;
 }
 
 main .divide-y.divide-slate-200 > * + * {
-  border-color: rgba(129, 140, 248, 0.1) !important;
+  border-color: rgba(151, 71, 255, 0.1) !important;
 }
 
 /* ════════════════════════════════════════════════════════════════════════════
@@ -1166,7 +1170,7 @@ main .divide-y.divide-slate-200 > * + * {
    ════════════════════════════════════════════════════════════════════════════ */
 
 main .border-dashed.border-slate-300 {
-  border-color: rgba(129, 140, 248, 0.2) !important;
+  border-color: rgba(151, 71, 255, 0.2) !important;
 }
 
 /* ════════════════════════════════════════════════════════════════════════════
@@ -1177,8 +1181,8 @@ main .border-dashed.border-slate-300 {
 
 .erp-card-watermark {
   position: relative;
-  border: 1px solid rgba(129, 140, 248, 0.18) !important;
-  box-shadow: 0 2px 14px rgba(99, 102, 241, 0.05), 0 1px 3px rgba(15, 23, 42, 0.03) !important;
+  border: 1px solid rgba(151, 71, 255, 0.18) !important;
+  box-shadow: 0 2px 14px rgba(112, 40, 228, 0.05), 0 1px 3px rgba(15, 23, 42, 0.03) !important;
 }
 
 /* Ensure all child elements inside cards stay above decorative layers */
@@ -1247,21 +1251,21 @@ main .border-dashed.border-slate-300 {
    ════════════════════════════════════════════════════════════════════════════ */
 
 html.dark body {
-  background: linear-gradient(160deg, #070A12 0%, #0B0F19 40%, #0E1424 75%, #070A12 100%) !important;
+  background: linear-gradient(160deg, #070A12 0%, #160936 40%, #0E1424 75%, #070A12 100%) !important;
   color: #F1F5F9 !important;
 }
 
 html.dark header {
   background: rgba(11, 15, 25, 0.94) !important;
-  border-bottom-color: rgba(99, 102, 241, 0.22) !important;
+  border-bottom-color: rgba(112, 40, 228, 0.22) !important;
 }
 
 html.dark main .bg-white,
 html.dark .erp-card {
-  background: #0F172A !important;
-  border-color: rgba(99, 102, 241, 0.24) !important;
+  background: #210D50 !important;
+  border-color: rgba(112, 40, 228, 0.24) !important;
   color: #F1F5F9 !important;
-  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.45), 0 0 0 1px rgba(99, 102, 241, 0.15) !important;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.45), 0 0 0 1px rgba(112, 40, 228, 0.15) !important;
 }
 
 /* Dark Mode Botanical Leaves (Luminous Electric Blue / Violet) */
@@ -1305,21 +1309,21 @@ html.dark main .text-slate-500 {
 html.dark main .bg-slate-50,
 html.dark main .bg-slate-100 {
   background: rgba(30, 41, 59, 0.6) !important;
-  border-color: rgba(99, 102, 241, 0.15) !important;
+  border-color: rgba(112, 40, 228, 0.15) !important;
 }
 
 html.dark main input,
 html.dark main select,
 html.dark main textarea {
   background: #1E293B !important;
-  border-color: rgba(99, 102, 241, 0.25) !important;
+  border-color: rgba(112, 40, 228, 0.25) !important;
   color: #F8FAFC !important;
 }
 
 html.dark main thead th {
-  background: linear-gradient(135deg, #1E1B4B 0%, #172554 100%) !important;
+  background: linear-gradient(135deg, #210D50 0%, #172554 100%) !important;
   color: #E2E8F0 !important;
-  border-bottom-color: rgba(99, 102, 241, 0.25) !important;
+  border-bottom-color: rgba(112, 40, 228, 0.25) !important;
 }
 
 html.dark main tbody td {
@@ -1328,7 +1332,7 @@ html.dark main tbody td {
 }
 
 html.dark main tbody tr:hover {
-  background: rgba(99, 102, 241, 0.1) !important;
+  background: rgba(112, 40, 228, 0.1) !important;
 }
 
 /* ════════════════════════════════════════════════════════════════════════════

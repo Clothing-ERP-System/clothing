@@ -140,7 +140,7 @@ export default function LoginPage() {
             <div>
               <label htmlFor="setup-name" className="sr-only">Full Name</label>
               <div className="relative">
-                <UserRound className="w-4 h-4 text-[#5018B5] absolute left-3.5 top-1/2 -translate-y-1/2" />
+                <UserRound className="w-4 h-4 text-[#5018B5] absolute left-3.5 top-1/2 -translate-y-1/2 z-10 pointer-events-none" />
                 <input
                   id="setup-name"
                   type="text"
@@ -156,7 +156,7 @@ export default function LoginPage() {
               <div>
                 <label htmlFor="setup-token" className="sr-only">Setup Token</label>
                 <div className="relative">
-                  <KeyRound className="w-4 h-4 text-[#5018B5] absolute left-3.5 top-1/2 -translate-y-1/2" />
+                  <KeyRound className="w-4 h-4 text-[#5018B5] absolute left-3.5 top-1/2 -translate-y-1/2 z-10 pointer-events-none" />
                   <input
                     id="setup-token"
                     type="password"
@@ -175,7 +175,7 @@ export default function LoginPage() {
         <div>
           <label htmlFor="login-email" className="sr-only">Email Address</label>
           <div className="relative">
-            <Mail className="w-4 h-4 text-[#5018B5] absolute left-3.5 top-1/2 -translate-y-1/2" />
+            <Mail className="w-4 h-4 text-[#5018B5] absolute left-3.5 top-1/2 -translate-y-1/2 z-10 pointer-events-none" />
             <input
               id="login-email"
               type="email"
@@ -192,7 +192,7 @@ export default function LoginPage() {
         <div>
           <label htmlFor="login-password" className="sr-only">Password</label>
           <div className="relative">
-            <LockKeyhole className="w-4 h-4 text-[#5018B5] absolute left-3.5 top-1/2 -translate-y-1/2" />
+            <LockKeyhole className="w-4 h-4 text-[#5018B5] absolute left-3.5 top-1/2 -translate-y-1/2 z-10 pointer-events-none" />
             <input
               id="login-password"
               type={showPassword ? 'text' : 'password'}
@@ -206,7 +206,7 @@ export default function LoginPage() {
             <button
               type="button"
               onClick={() => setShowPassword((v) => !v)}
-              className="absolute right-3 top-1/2 -translate-y-1/2 text-[#77738D] hover:text-[#5018B5] p-1"
+              className="absolute right-3 top-1/2 -translate-y-1/2 z-10 text-[#5018B5] hover:text-[#7028E4] p-1"
               aria-label={showPassword ? 'Hide password' : 'Show password'}
             >
               {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
@@ -218,7 +218,7 @@ export default function LoginPage() {
           <div>
             <label htmlFor="setup-confirm" className="sr-only">Confirm Password</label>
             <div className="relative">
-              <LockKeyhole className="w-4 h-4 text-[#5018B5] absolute left-3.5 top-1/2 -translate-y-1/2" />
+              <LockKeyhole className="w-4 h-4 text-[#5018B5] absolute left-3.5 top-1/2 -translate-y-1/2 z-10 pointer-events-none" />
               <input
                 id="setup-confirm"
                 type={showPassword ? 'text' : 'password'}
@@ -254,7 +254,7 @@ export default function LoginPage() {
         <button
           type="submit"
           disabled={submitting || checking}
-          className="h-11 w-full rounded-xl erp-btn-gradient text-sm font-bold text-white disabled:opacity-50 transition inline-flex items-center justify-center gap-2 cursor-pointer"
+          className="h-11 w-full rounded-xl erp-btn-gradient text-sm font-bold !text-white disabled:opacity-60 transition inline-flex items-center justify-center gap-2 cursor-pointer"
         >
           <LogIn className="w-4 h-4" />
           <span>{submitting ? 'Please wait…' : setupRequired ? 'Create SuperAdmin' : 'Sign In'}</span>

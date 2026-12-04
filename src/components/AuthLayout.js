@@ -23,18 +23,18 @@ export default function AuthLayout({
           priority
           className="object-cover object-left"
         />
-        {/* Soft studio light & right-side lavender-white fade matching reference */}
+        {/* Crisp studio photo on left fading smoothly into lavender-white behind right card */}
         <div
           className="absolute inset-0"
           style={{
             background:
-              'linear-gradient(90deg, rgba(255,255,255,0.38) 0%, rgba(243,237,255,0.28) 38%, rgba(243,237,255,0.88) 58%, rgba(243,237,255,0.97) 78%, rgba(243,237,255,1) 100%)',
+              'linear-gradient(90deg, rgba(255,255,255,0.02) 0%, rgba(255,255,255,0.06) 44%, rgba(243,237,255,0.86) 57%, rgba(243,237,255,0.97) 73%, rgba(243,237,255,1) 100%)',
           }}
         />
         <div
-          className="absolute inset-x-0 top-0 h-52"
+          className="absolute left-0 top-0 w-[48%] h-44"
           style={{
-            background: 'linear-gradient(180deg, rgba(255,255,255,0.72) 0%, rgba(255,255,255,0) 100%)',
+            background: 'radial-gradient(ellipse at 35% 25%, rgba(255,255,255,0.65) 0%, rgba(255,255,255,0) 75%)',
           }}
         />
       </div>
@@ -128,16 +128,16 @@ export default function AuthLayout({
       </header>
 
       {/* Desktop Left Studio Brand Composition */}
-      <section className="hidden lg:flex lg:col-span-7 relative z-10 flex-col items-center justify-start pt-10 xl:pt-14 px-8 pointer-events-none select-none">
-        <div className="flex flex-col items-center text-center max-w-md -ml-8 xl:-ml-16">
+      <section className="hidden lg:flex lg:col-span-7 relative z-10 flex-col items-center justify-start pt-8 xl:pt-12 px-8 pointer-events-none select-none">
+        <div className="flex flex-col items-center text-center max-w-md -ml-10 xl:-ml-20">
           <Image
             src="/branding/erp-dost-logo.svg"
             alt="ERP DOST — Stitching Unit"
-            width={360}
-            height={172}
+            width={380}
+            height={181}
             unoptimized
             priority
-            className="w-72 xl:w-[330px] h-auto drop-shadow-[0_6px_18px_rgba(255,255,255,0.9)]"
+            className="w-80 xl:w-[365px] h-auto drop-shadow-[0_6px_18px_rgba(255,255,255,0.95)]"
           />
           <div className="mt-1 flex flex-col items-center">
             <p className="font-tagline text-[26px] xl:text-[30px] leading-tight font-bold text-[#210D50]">
@@ -156,19 +156,19 @@ export default function AuthLayout({
       {/* Right Section: Floating White Authentication Card */}
       <section className="flex-1 lg:col-span-5 relative z-20 flex items-center justify-center px-4 sm:px-8 pb-4 sm:pb-8 pt-2 lg:py-6 lg:pr-10 xl:pr-14 -mt-8 lg:mt-0">
         <div
-          className={`w-full max-w-[410px] relative rounded-[28px] bg-white border border-[#E4D8FA] shadow-[0_24px_65px_-12px_rgba(80,24,181,0.28)] px-6 sm:px-8 ${
-            compact ? 'pt-11 pb-5 sm:pb-6' : 'pt-12 pb-6 sm:pb-7'
+          className={`auth-card w-full max-w-[425px] relative rounded-[28px] bg-white border border-[#E2D4FA] shadow-[0_26px_65px_-10px_rgba(112,40,228,0.28)] px-6 sm:px-9 ${
+            compact ? 'pt-12 pb-5 sm:pb-6' : 'pt-14 pb-6 sm:pb-8'
           }`}
         >
           {/* Floating Circular Hanger Icon */}
-          <div className="absolute -top-10 left-1/2 -translate-x-1/2 w-20 h-20 rounded-full bg-white border border-[#E4D8FA] shadow-[0_12px_30px_rgba(112,40,228,0.26)] flex items-center justify-center">
+          <div className="absolute -top-11 left-1/2 -translate-x-1/2 w-[84px] h-[84px] rounded-full bg-white border border-[#E2D4FA] shadow-[0_12px_32px_rgba(112,40,228,0.26)] flex items-center justify-center">
             <Image
               src="/branding/erp-dost-icon.svg"
               alt="ERP DOST Hanger"
-              width={44}
-              height={31}
+              width={48}
+              height={34}
               unoptimized
-              className="w-11 h-auto"
+              className="w-12 h-auto"
             />
           </div>
 

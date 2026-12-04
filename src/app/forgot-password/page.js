@@ -50,7 +50,7 @@ export default function ForgotPasswordPage() {
         <div>
           <label htmlFor="reset-email" className="block text-xs font-semibold text-slate-700 mb-1">Email Address</label>
           <div className="relative">
-            <Mail className="w-4 h-4 text-[#5018B5] absolute left-3.5 top-1/2 -translate-y-1/2" />
+            <Mail className="w-4 h-4 text-[#5018B5] absolute left-3.5 top-1/2 -translate-y-1/2 z-10 pointer-events-none" />
             <input
               id="reset-email"
               type="email"

@@ -285,8 +285,32 @@ export async function verifyAuthorizedErpDatabase(connection) {
   }
 }
 
+const TRANSIENT_NET_ERRORS = new Set([
+  'EAI_AGAIN',
+  'ENOTFOUND',
+  'ECONNRESET',
+  'ETIMEDOUT',
+  'PROTOCOL_CONNECTION_LOST',
+]);
+
+async function getConnectionWithRetry(attempts = 3) {
+  let lastError;
+  for (let attempt = 1; attempt <= attempts; attempt++) {
+    try {
+      return await pool.getConnection();
+    } catch (error) {
+      lastError = error;
+      if (!TRANSIENT_NET_ERRORS.has(error?.code) || attempt === attempts) {
+        throw error;
+      }
+      await new Promise((resolve) => setTimeout(resolve, attempt * 300));
+    }
+  }
+  throw lastError;
+}
+
 export async function connectDB() {
-  const connection = await pool.getConnection();
+  const connection = await getConnectionWithRetry();
   try {
     await verifyAuthorizedErpDatabase(connection);
   } finally {

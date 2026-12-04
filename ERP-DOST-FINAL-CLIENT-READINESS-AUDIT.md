@@ -125,3 +125,23 @@ All 48 model classes across 39 files in `src/models/` are registered in `src/lib
   1. Authenticated `SuperAdmin` production login + `/onboarding` completion with genuine company details (`erp_company` currently `0` rows).
   2. Optional `SMTP_*` + `APP_URL` credentials for live password-reset email delivery.
   3. Owner acceptance sign-off before tagging `erp-dost-v1.0.0`.
+
+---
+
+## 9. Final CRUD Defect Resolution & Hotfix Verification (`hotfix/customer-409-todo-verify`)
+
+- **Customer Duplicate-Entry Handling (`409 Conflict`):**
+  - Normalized MySQL duplicate-entry errors (`ER_DUP_ENTRY` / `errno === 1062`) to HTTP `409 Conflict` with friendly, SQL-free messages in `src/lib/api-response.js` (`fromError`) and `src/lib/mysql-model.js` (`mysqlError`), complementing the duplicate-phone `409` check in `src/app/api/sales/route.js` (`CREATE_CUSTOMER` / `UPDATE_CUSTOMER`).
+  - Live `clothing_erp_test` verification:
+    - Unique customer Create (`200`), Read (`1`), Update (`200`), Delete (`200`), post-delete Read (`0`).
+    - Duplicate customer phone submission: HTTP `409` (`"A customer with this phone number already exists"`), existing customer record preserved (`"Unique Apparel Buyer"`).
+- **Todo DELETE Contract Verification (`DELETE /api/todos?id=VALID_RECORD_ID`):**
+  - Verified frontend dashboard (`src/app/page.js`) calls `apiFetch(\`/api/todos?id=${id}\`, { method: 'DELETE' })` with automatic `X-CSRF-Token` header (`src/lib/apiFetch.js`) and refreshes state via `fetchTodosData()`.
+  - Live `clothing_erp_test` verification:
+    - `POST /api/todos` (`200`), `GET /api/todos` (`1` item), `PATCH /api/todos` (`200`).
+    - `DELETE /api/todos?id=...` unauthenticated (`401`), missing CSRF (`403`), missing ID (`400`), nonexistent ID (`404`), authorized valid ID (`200`), post-delete `GET /api/todos` (`0` items).
+- **Final Regression Checks (Post-Fix):**
+  - Automated Tests (`--test-concurrency=1`, `ERP_TEST_MODE=true` on `clothing_erp_test`): `167/167` passed (`0` failed, `0` skipped), including `tests/customer-duplicate-and-todo-delete.test.js`.
+  - ESLint (`npx eslint src/ tests/`): `0` errors, `0` warnings.
+  - Production Build (`npm run build`): `92/92` routes compiled cleanly.
+  - Release tag `erp-dost-v1.0.0` remains deferred until owner onboarding and acceptance sign-off are completed.

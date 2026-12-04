@@ -30,7 +30,7 @@ function serializePayload(document) {
 }
 
 function mysqlError(error) {
-  if (error?.code === 'ER_DUP_ENTRY') {
+  if (error?.code === 'ER_DUP_ENTRY' || error?.errno === 1062) {
     const duplicate = new Error('A record with this unique value already exists');
     duplicate.status = 409;
     return duplicate;

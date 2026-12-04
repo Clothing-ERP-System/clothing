@@ -32,6 +32,9 @@ export function fromError(error, fallbackStatus = 500) {
   if (error instanceof SyntaxError) {
     return errorResponse('Request body must contain valid JSON', 400);
   }
+  if (error?.code === 'ER_DUP_ENTRY' || error?.errno === 1062) {
+    return errorResponse('A record with this unique value already exists', 409);
+  }
   const status = Number(error?.status) || fallbackStatus;
   if (status >= 500) {
     console.error('API operation failed:', error);

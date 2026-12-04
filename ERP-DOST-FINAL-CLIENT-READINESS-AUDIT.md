@@ -145,3 +145,21 @@ All 48 model classes across 39 files in `src/models/` are registered in `src/lib
   - ESLint (`npx eslint src/ tests/`): `0` errors, `0` warnings.
   - Production Build (`npm run build`): `92/92` routes compiled cleanly.
   - Release tag `erp-dost-v1.0.0` remains deferred until owner onboarding and acceptance sign-off are completed.
+
+---
+
+## 10. Final Purple Branding, Pakistani Dress Assets & 55-Page Verification (`feat/erp-dost-purple-branding`)
+
+- **Reference-Based Purple UI & Hanger Logo Suite:**
+  - Updated global theme palette (`#7028E4`, `#5018B5`, `#351078`, `#210D50`, `#9747FF`, `#C4A7F5`, `#F3EDFF`, `#190B3F`, `#DDD4EF`) in `src/app/globals.css`, `src/app/layout.js`, `src/components/Sidebar.js`, `src/components/AuthLayout.js`, `src/components/ReceiptModal.js`, and `src/lib/report-export.js`.
+  - Generated hanger-style logo suite (`public/branding/erp-dost-{logo,logo-dark,icon,app-icon}.{svg,png}`, `erp-dost-sidebar-logo.svg`, `favicon.png`, `src/app/icon.svg`).
+  - Updated `public/branding/auth-hero.jpg` and `public/branding/signup-hero.jpg` so the studio mannequin wears an authentic royal purple and lavender Pakistani embroidered kameez and dupatta while preserving all studio props and zero embedded text/social logins.
+  - Resolved input icon z-index layering (`main .bg-white` scoped to container elements + `z-10` on icons/toggles) so all input icons and eye toggles render crisply.
+- **Railway MySQL Transient DNS Resilience (`src/lib/db.js`):**
+  - Added bounded 3-attempt `getConnectionWithRetry` for transient network errors (`EAI_AGAIN`, `ENOTFOUND`, `ECONNRESET`, `ETIMEDOUT`, `PROTOCOL_CONNECTION_LOST`) while preserving strict `TLSv1.2`, `rejectUnauthorized: true`, `MYSQL_CA_CERT`, and database identity guards.
+- **Final Comprehensive Verification:**
+  - **All 55 Frontend Pages (Authenticated Chrome Sweep on `clothing_erp_test`):** `55/55` pages swept; `0` horizontal overflows, `0` invisible buttons, `0` broken images, `0` social login elements, `0` runtime exceptions, `0` HTTP 500s.
+  - **Automated Regression Suite (`--test-concurrency=1`, `ERP_TEST_MODE=true`):** `167/167` passed (`0` failed, `0` skipped).
+  - **ESLint (`npx eslint src/ tests/`):** `0` errors, `0` warnings.
+  - **Production Build (`npm run build`):** `92/92` routes compiled cleanly.
+  - **Operational Railway MySQL (`gondola.proxy.rlwy.net:59640/railway`):** `49` tables, `1` active `SuperAdmin`, `0` companies (strictly clean for genuine client onboarding); `ERP_TEST_MODE` unset; DMS and D: drive untouched.

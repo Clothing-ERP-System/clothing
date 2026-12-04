@@ -95,7 +95,7 @@ function ResetPasswordForm() {
         </div>
       </div>
 
-      <button type="submit" disabled={submitting} className="h-10 w-full rounded-xl bg-[#4F46E5] hover:bg-[#4338CA] text-sm font-semibold text-white shadow-sm shadow-indigo-600/20 disabled:opacity-50 transition cursor-pointer">
+      <button type="submit" disabled={submitting} className="h-11 w-full rounded-xl erp-btn-gradient text-sm font-bold text-white disabled:opacity-50 transition cursor-pointer">
         {submitting ? 'Updating…' : 'Update Password'}
       </button>
     </form>
@@ -104,13 +104,13 @@ function ResetPasswordForm() {
 
 export default function ResetPasswordPage() {
   return (
-    <AuthLayout title="Set new password">
-      <Suspense fallback={<div className="text-xs text-slate-500">Loading…</div>}>
+    <AuthLayout title="Set New Password" subtitle="Choose a strong password for your account" compact>
+      <Suspense fallback={<div className="text-xs text-[#77738D]">Loading…</div>}>
         <ResetPasswordForm />
       </Suspense>
-      <p className="text-center text-xs text-slate-600">
-        <Link href="/login" className="font-semibold text-[#4F46E5] hover:text-[#4338CA] hover:underline">
-          Back to Sign in
+      <p className="mt-4 text-center text-xs text-[#77738D]">
+        <Link href="/login" className="font-bold text-[#5018B5] hover:text-[#7028E4] hover:underline">
+          Back to Sign In
         </Link>
       </p>
     </AuthLayout>

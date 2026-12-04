@@ -36,7 +36,7 @@ export default function Layout({ children }) {
   if (loading || !user || !hasPageAccess) return null;
 
   return (
-    <div className="min-h-screen bg-[#EEF2FF] dark:bg-[#070A12] text-[#1E293B] dark:text-[#F1F5F9] relative overflow-x-hidden selection:bg-indigo-500 selection:text-white">
+    <div className="min-h-screen bg-[#F3EDFF] dark:bg-[#12072B] text-[#190B3F] dark:text-[#F3EDFF] relative overflow-x-hidden selection:bg-[#7028E4] selection:text-white">
       {/* Sidebar (Expanded w-64 or Collapsed w-16 on desktop, modal on mobile) */}
       <Sidebar
         isExpanded={isSidebarExpanded}

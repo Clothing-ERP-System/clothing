@@ -3,11 +3,13 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
-import { ArrowRight, Eye, EyeOff, KeyRound, LockKeyhole, Mail, UserRound } from 'lucide-react';
+import { Eye, EyeOff, KeyRound, LockKeyhole, LogIn, Mail, UserRound } from 'lucide-react';
 import AuthLayout from '@/components/AuthLayout';
 import { useAuth } from '@/context/AuthContext';
 import { apiFetch } from '@/lib/apiFetch.js';
 import { evaluatePasswordStrength } from '@/lib/password-policy.js';
+
+const REMEMBER_EMAIL_KEY = 'erpdost_remembered_email';
 
 export default function LoginPage() {
   const router = useRouter();
@@ -22,10 +24,26 @@ export default function LoginPage() {
   const [password, setPassword] = useState('');
   const [confirmPassword, setConfirmPassword] = useState('');
   const [showPassword, setShowPassword] = useState(false);
+  const [rememberMe, setRememberMe] = useState(false);
   const [setupToken, setSetupToken] = useState('');
 
   const passwordStrength = useMemo(() => evaluatePasswordStrength(password), [password]);
   const passwordsMatch = password.length > 0 && password === confirmPassword;
+
+  useEffect(() => {
+    let active = true;
+    queueMicrotask(() => {
+      if (!active) return;
+      try {
+        const saved = window.localStorage.getItem(REMEMBER_EMAIL_KEY);
+        if (saved) {
+          setEmail(saved);
+          setRememberMe(true);
+        }
+      } catch {}
+    });
+    return () => { active = false; };
+  }, []);
 
   useEffect(() => {
     let active = true;
@@ -79,6 +97,15 @@ export default function LoginPage() {
         throw new Error(result.message || 'Unable to sign in');
       }
       if (!result.data?.user) throw new Error('The server did not return an authenticated user');
+
+      try {
+        if (!setupRequired && rememberMe && email.trim()) {
+          window.localStorage.setItem(REMEMBER_EMAIL_KEY, email.trim());
+        } else {
+          window.localStorage.removeItem(REMEMBER_EMAIL_KEY);
+        }
+      } catch {}
+
       setUser(result.data.user);
       addToast(setupRequired ? 'SuperAdmin initialized' : 'Signed in successfully', 'success');
       router.replace('/');
@@ -89,14 +116,20 @@ export default function LoginPage() {
     }
   };
 
-  const title = checking ? 'Checking workspace…' : setupRequired ? 'Initialize SuperAdmin' : 'Sign in';
+  const title = checking ? 'Checking Workspace…' : setupRequired ? 'Initialize SuperAdmin' : 'Sign In';
+  const subtitle = checking
+    ? 'Connecting to ERP DOST workspace'
+    : setupRequired
+      ? 'Set up the primary administrator account'
+      : 'Welcome back! Please sign in to your account';
+
   const inputClass =
-    'h-10 w-full rounded-xl border border-slate-200 pl-9 pr-3 text-sm text-[#0F172A] placeholder:text-slate-400 focus:border-[#4F46E5] focus:outline-none focus:ring-2 focus:ring-[#4F46E5]/20';
+    'h-11 w-full rounded-xl border border-[#DDD4EF] bg-white pl-10 pr-3.5 text-sm text-[#190B3F] placeholder:text-[#77738D]/75 focus:border-[#7028E4] focus:outline-none focus:ring-3 focus:ring-[#7028E4]/15 transition-colors';
 
   return (
-    <AuthLayout title={title}>
+    <AuthLayout title={title} subtitle={subtitle}>
       {errorMsg && (
-        <div role="alert" className="rounded-xl border border-rose-200 bg-rose-50 px-3.5 py-2.5 text-xs font-medium text-rose-700">
+        <div role="alert" className="mb-3.5 rounded-xl border border-rose-200 bg-rose-50 px-3.5 py-2.5 text-xs font-medium text-rose-700">
           {errorMsg}
         </div>
       )}
@@ -105,9 +138,9 @@ export default function LoginPage() {
         {setupRequired && (
           <>
             <div>
-              <label htmlFor="setup-name" className="block text-xs font-semibold text-slate-700 mb-1">Full Name</label>
+              <label htmlFor="setup-name" className="sr-only">Full Name</label>
               <div className="relative">
-                <UserRound className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
+                <UserRound className="w-4 h-4 text-[#5018B5] absolute left-3.5 top-1/2 -translate-y-1/2" />
                 <input
                   id="setup-name"
                   type="text"
@@ -121,9 +154,9 @@ export default function LoginPage() {
             </div>
             {tokenRequired && (
               <div>
-                <label htmlFor="setup-token" className="block text-xs font-semibold text-slate-700 mb-1">Setup Token</label>
+                <label htmlFor="setup-token" className="sr-only">Setup Token</label>
                 <div className="relative">
-                  <KeyRound className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
+                  <KeyRound className="w-4 h-4 text-[#5018B5] absolute left-3.5 top-1/2 -translate-y-1/2" />
                   <input
                     id="setup-token"
                     type="password"
@@ -140,9 +173,9 @@ export default function LoginPage() {
         )}
 
         <div>
-          <label htmlFor="login-email" className="block text-xs font-semibold text-slate-700 mb-1">Email Address</label>
+          <label htmlFor="login-email" className="sr-only">Email Address</label>
           <div className="relative">
-            <Mail className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
+            <Mail className="w-4 h-4 text-[#5018B5] absolute left-3.5 top-1/2 -translate-y-1/2" />
             <input
               id="login-email"
               type="email"
@@ -150,23 +183,16 @@ export default function LoginPage() {
               autoComplete="email"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
-              placeholder="name@company.com"
+              placeholder="Email Address"
               className={inputClass}
             />
           </div>
         </div>
 
         <div>
-          <div className="flex items-center justify-between mb-1">
-            <label htmlFor="login-password" className="block text-xs font-semibold text-slate-700">Password</label>
-            {!setupRequired && (
-              <Link href="/forgot-password" className="text-xs font-semibold text-[#4F46E5] hover:text-[#4338CA] hover:underline">
-                Forgot password?
-              </Link>
-            )}
-          </div>
+          <label htmlFor="login-password" className="sr-only">Password</label>
           <div className="relative">
-            <LockKeyhole className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
+            <LockKeyhole className="w-4 h-4 text-[#5018B5] absolute left-3.5 top-1/2 -translate-y-1/2" />
             <input
               id="login-password"
               type={showPassword ? 'text' : 'password'}
@@ -174,13 +200,13 @@ export default function LoginPage() {
               autoComplete={setupRequired ? 'new-password' : 'current-password'}
               value={password}
               onChange={(e) => setPassword(e.target.value)}
-              placeholder={setupRequired ? '12+ chars, upper, lower, number, symbol' : '••••••••••••'}
+              placeholder={setupRequired ? '12+ chars, upper, lower, number, symbol' : 'Password'}
               className={`${inputClass} pr-10`}
             />
             <button
               type="button"
               onClick={() => setShowPassword((v) => !v)}
-              className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-700"
+              className="absolute right-3 top-1/2 -translate-y-1/2 text-[#77738D] hover:text-[#5018B5] p-1"
               aria-label={showPassword ? 'Hide password' : 'Show password'}
             >
               {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
@@ -190,9 +216,9 @@ export default function LoginPage() {
 
         {setupRequired && (
           <div>
-            <label htmlFor="setup-confirm" className="block text-xs font-semibold text-slate-700 mb-1">Confirm Password</label>
+            <label htmlFor="setup-confirm" className="sr-only">Confirm Password</label>
             <div className="relative">
-              <LockKeyhole className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
+              <LockKeyhole className="w-4 h-4 text-[#5018B5] absolute left-3.5 top-1/2 -translate-y-1/2" />
               <input
                 id="setup-confirm"
                 type={showPassword ? 'text' : 'password'}
@@ -200,28 +226,46 @@ export default function LoginPage() {
                 autoComplete="new-password"
                 value={confirmPassword}
                 onChange={(e) => setConfirmPassword(e.target.value)}
-                placeholder="Re-enter password"
+                placeholder="Confirm Password"
                 className={inputClass}
               />
             </div>
           </div>
         )}
 
+        {!setupRequired && (
+          <div className="flex items-center justify-between pt-0.5">
+            <label htmlFor="remember-me" className="inline-flex items-center gap-2 text-xs font-medium text-[#190B3F] cursor-pointer select-none">
+              <input
+                id="remember-me"
+                type="checkbox"
+                checked={rememberMe}
+                onChange={(e) => setRememberMe(e.target.checked)}
+                className="w-4 h-4 rounded border-[#DDD4EF] text-[#7028E4] focus:ring-[#7028E4]/30 accent-[#7028E4]"
+              />
+              <span>Remember me</span>
+            </label>
+            <Link href="/forgot-password" className="text-xs font-semibold text-[#5018B5] hover:text-[#7028E4] hover:underline">
+              Forgot password?
+            </Link>
+          </div>
+        )}
+
         <button
           type="submit"
           disabled={submitting || checking}
-          className="h-10 w-full rounded-xl bg-[#4F46E5] hover:bg-[#4338CA] text-sm font-semibold text-white shadow-sm shadow-indigo-600/20 disabled:opacity-50 transition inline-flex items-center justify-center gap-2 cursor-pointer"
+          className="h-11 w-full rounded-xl erp-btn-gradient text-sm font-bold text-white disabled:opacity-50 transition inline-flex items-center justify-center gap-2 cursor-pointer"
         >
+          <LogIn className="w-4 h-4" />
           <span>{submitting ? 'Please wait…' : setupRequired ? 'Create SuperAdmin' : 'Sign In'}</span>
-          <ArrowRight className="w-4 h-4" />
         </button>
       </form>
 
       {!setupRequired && (
-        <p className="text-center text-xs text-slate-600">
+        <p className="mt-4 text-center text-xs text-[#77738D]">
           Need an account?{' '}
-          <Link href="/signup" className="font-semibold text-[#4F46E5] hover:text-[#4338CA] hover:underline">
-            Create account
+          <Link href="/signup" className="font-bold text-[#5018B5] hover:text-[#7028E4] hover:underline">
+            Create Account
           </Link>
         </p>
       )}

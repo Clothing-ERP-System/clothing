@@ -303,35 +303,31 @@ export default function Sidebar({ isExpanded, isMobileOpen, setIsMobileOpen }) {
         </div>
 
         {/* Brand Header */}
-        <div className="h-14 border-b border-slate-800/80 bg-gradient-to-r from-[#0F172A] to-[#12192E] flex items-center px-3.5 relative z-10 shrink-0">
+        <div className="h-14 border-b border-purple-900/50 bg-gradient-to-r from-[#210D50] to-[#160936] flex items-center px-3.5 relative z-10 shrink-0">
           <Link
             href="/"
-            className={`flex items-center gap-3 group cursor-pointer w-full ${
+            className={`flex items-center gap-2.5 group cursor-pointer w-full ${
               !isExpanded ? 'lg:justify-center' : ''
             }`}
           >
-            <Image
-              src="/branding/erp-dost-icon.svg"
-              alt="ERP DOST — Stitching Unit"
-              width={32}
-              height={32}
-              unoptimized
-              className="w-8 h-8 rounded-xl shadow-md shadow-indigo-500/25 group-hover:scale-105 transition-transform duration-200 shrink-0"
-            />
-            {isExpanded && (
-              <div className="truncate">
-                <div className="flex items-center gap-1.5">
-                  <h1 className="text-xs font-black text-white tracking-wider">
-                    ERP DOST
-                  </h1>
-                  <span className="px-1.5 py-0.2 rounded-full text-[8px] font-extrabold bg-indigo-500/30 text-indigo-300 border border-indigo-400/30 uppercase tracking-wider">
-                    PRO
-                  </span>
-                </div>
-                <p className="text-[9px] text-slate-400 font-medium tracking-wide truncate">
-                  Stitching Unit
-                </p>
-              </div>
+            {isExpanded ? (
+              <Image
+                src="/branding/erp-dost-sidebar-logo.svg"
+                alt="ERP DOST — Stitching Unit"
+                width={176}
+                height={43}
+                unoptimized
+                className="h-9 w-auto group-hover:scale-[1.02] transition-transform duration-200 shrink-0"
+              />
+            ) : (
+              <Image
+                src="/branding/erp-dost-app-icon.svg"
+                alt="ERP DOST — Stitching Unit"
+                width={32}
+                height={32}
+                unoptimized
+                className="w-8 h-8 rounded-xl shadow-md shadow-[#7028E4]/30 group-hover:scale-105 transition-transform duration-200 shrink-0"
+              />
             )}
           </Link>
         </div>
@@ -419,7 +415,7 @@ export default function Sidebar({ isExpanded, isMobileOpen, setIsMobileOpen }) {
                                 }}
                                 className={`flex items-center justify-between px-2.5 py-1.5 rounded-lg text-[11px] font-medium transition-all duration-200 group cursor-pointer ${
                                   isSubActive
-                                    ? 'bg-gradient-to-r from-blue-600 via-indigo-600 to-violet-600 text-white shadow-xs font-bold'
+                                    ? 'bg-gradient-to-r from-[#9747FF] via-[#7028E4] to-[#5018B5] text-white shadow-xs font-bold'
                                     : 'text-slate-400 hover:text-white hover:bg-white/5'
                                 }`}
                               >
@@ -456,7 +452,7 @@ export default function Sidebar({ isExpanded, isMobileOpen, setIsMobileOpen }) {
                       isExpanded ? 'justify-between px-2.5 py-2' : 'justify-center p-2'
                     } rounded-xl text-xs font-semibold transition-all duration-200 group cursor-pointer ${
                       isActive
-                        ? 'bg-gradient-to-r from-blue-600 via-indigo-600 to-violet-600 text-white shadow-md shadow-indigo-600/30 font-bold'
+                        ? 'bg-gradient-to-r from-[#9747FF] via-[#7028E4] to-[#5018B5] text-white shadow-md shadow-[#7028E4]/35 font-bold'
                         : 'text-slate-400 hover:text-white hover:bg-white/5'
                     }`}
                   >

@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" fill="none">
+  <defs>
+    <linearGradient id="appBg" x1="0" y1="0" x2="128" y2="128" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#9747FF" />
+      <stop offset="50%" stop-color="#7028E4" />
+      <stop offset="100%" stop-color="#210D50" />
+    </linearGradient>
+    <linearGradient id="appHanger" x1="24" y1="24" x2="104" y2="96" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF" />
+      <stop offset="100%" stop-color="#E9DDFF" />
+    </linearGradient>
+  </defs>
+  <rect width="128" height="128" rx="30" fill="url(#appBg)" />
+  <rect x="4" y="4" width="120" height="120" rx="26" stroke="#FFFFFF" stroke-opacity="0.18" stroke-width="1.5" />
+  <path d="M58.2 38.5C58.2 32.5 62.4 28.5 67.5 28.5C72.2 28.5 75.8 32.1 75.8 36.5C75.8 40.5 72.8 43.1 67.9 45.3C65.4 46.4 64 47.7 64 50.2" stroke="url(#appHanger)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M64 50.8C58.8 50.8 26.5 67.8 22.6 72.4C20 75.4 22 80.5 26.9 81.4C39.2 83.6 88.8 83.6 101.1 81.4C106 80.5 108 75.4 105.4 72.4C101.5 67.8 69.2 50.8 64 50.8Z" stroke="url(#appHanger)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="64" y="106" text-anchor="middle" fill="#FFFFFF" font-family="'Plus Jakarta Sans', 'Segoe UI', Arial, sans-serif" font-size="15" font-weight="800" letter-spacing="1.5">ERP DOST</text>
+</svg>

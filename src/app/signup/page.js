@@ -3,7 +3,7 @@
 import React, { useMemo, useState } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
-import { Eye, EyeOff, LockKeyhole, Mail, UserRound } from 'lucide-react';
+import { Eye, EyeOff, LockKeyhole, Mail, UserPlus, UserRound } from 'lucide-react';
 import AuthLayout from '@/components/AuthLayout';
 import { useAuth } from '@/context/AuthContext';
 import { apiFetch } from '@/lib/apiFetch.js';
@@ -22,7 +22,7 @@ export default function SignupPage() {
 
   const strength = useMemo(() => evaluatePasswordStrength(password), [password]);
   const inputClass =
-    'h-10 w-full rounded-xl border border-slate-200 pl-9 pr-3 text-sm text-[#0F172A] placeholder:text-slate-400 focus:border-[#4F46E5] focus:outline-none focus:ring-2 focus:ring-[#4F46E5]/20';
+    'h-10 w-full rounded-xl border border-[#DDD4EF] bg-white pl-10 pr-3.5 text-sm text-[#190B3F] placeholder:text-[#77738D]/75 focus:border-[#7028E4] focus:outline-none focus:ring-3 focus:ring-[#7028E4]/15 transition-colors';
 
   const handleSubmit = async (event) => {
     event.preventDefault();
@@ -59,37 +59,39 @@ export default function SignupPage() {
 
   return (
     <AuthLayout
-      title="Create account"
+      title="Create Account"
+      subtitle="Create your ERP DOST account"
       heroImage="/branding/signup-hero.jpg"
-      heroAlt="ERP DOST — Stitching Unit Textile & Tailoring Composition"
+      heroAlt="ERP DOST — Stitching Unit Textile & Tailoring Studio"
+      compact
     >
       {errorMsg && (
-        <div role="alert" className="rounded-xl border border-rose-200 bg-rose-50 px-3.5 py-2.5 text-xs font-medium text-rose-700">
+        <div role="alert" className="mb-3 rounded-xl border border-rose-200 bg-rose-50 px-3.5 py-2 text-xs font-medium text-rose-700">
           {errorMsg}
         </div>
       )}
 
-      <form onSubmit={handleSubmit} className="space-y-3.5">
+      <form onSubmit={handleSubmit} className="space-y-3">
         <div>
-          <label htmlFor="signup-name" className="block text-xs font-semibold text-slate-700 mb-1">Full Name</label>
+          <label htmlFor="signup-name" className="sr-only">Full Name</label>
           <div className="relative">
-            <UserRound className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
+            <UserRound className="w-4 h-4 text-[#5018B5] absolute left-3.5 top-1/2 -translate-y-1/2" />
             <input
               id="signup-name"
               type="text"
               required
               value={name}
               onChange={(e) => setName(e.target.value)}
-              placeholder="Full name"
+              placeholder="Full Name"
               className={inputClass}
             />
           </div>
         </div>
 
         <div>
-          <label htmlFor="signup-email" className="block text-xs font-semibold text-slate-700 mb-1">Email Address</label>
+          <label htmlFor="signup-email" className="sr-only">Email Address</label>
           <div className="relative">
-            <Mail className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
+            <Mail className="w-4 h-4 text-[#5018B5] absolute left-3.5 top-1/2 -translate-y-1/2" />
             <input
               id="signup-email"
               type="email"
@@ -97,16 +99,16 @@ export default function SignupPage() {
               autoComplete="email"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
-              placeholder="name@company.com"
+              placeholder="Email Address"
               className={inputClass}
             />
           </div>
         </div>
 
         <div>
-          <label htmlFor="signup-password" className="block text-xs font-semibold text-slate-700 mb-1">Password</label>
+          <label htmlFor="signup-password" className="sr-only">Password</label>
           <div className="relative">
-            <LockKeyhole className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
+            <LockKeyhole className="w-4 h-4 text-[#5018B5] absolute left-3.5 top-1/2 -translate-y-1/2" />
             <input
               id="signup-password"
               type={showPassword ? 'text' : 'password'}
@@ -114,13 +116,13 @@ export default function SignupPage() {
               autoComplete="new-password"
               value={password}
               onChange={(e) => setPassword(e.target.value)}
-              placeholder="12+ chars, upper, lower, number, symbol"
+              placeholder="Password (12+ chars, mixed & symbol)"
               className={`${inputClass} pr-10`}
             />
             <button
               type="button"
               onClick={() => setShowPassword((v) => !v)}
-              className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-700"
+              className="absolute right-3 top-1/2 -translate-y-1/2 text-[#77738D] hover:text-[#5018B5] p-1"
               aria-label={showPassword ? 'Hide password' : 'Show password'}
             >
               {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
@@ -132,7 +134,7 @@ export default function SignupPage() {
                 <span
                   key={c.key}
                   title={c.label}
-                  className={`h-1 flex-1 rounded-full ${c.passed ? 'bg-[#4F46E5]' : 'bg-slate-200'}`}
+                  className={`h-1 flex-1 rounded-full transition-colors ${c.passed ? 'bg-[#7028E4]' : 'bg-[#DDD4EF]'}`}
                 />
               ))}
             </div>
@@ -140,9 +142,9 @@ export default function SignupPage() {
         </div>
 
         <div>
-          <label htmlFor="signup-confirm" className="block text-xs font-semibold text-slate-700 mb-1">Confirm Password</label>
+          <label htmlFor="signup-confirm" className="sr-only">Confirm Password</label>
           <div className="relative">
-            <LockKeyhole className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
+            <LockKeyhole className="w-4 h-4 text-[#5018B5] absolute left-3.5 top-1/2 -translate-y-1/2" />
             <input
               id="signup-confirm"
               type={showPassword ? 'text' : 'password'}
@@ -150,7 +152,7 @@ export default function SignupPage() {
               autoComplete="new-password"
               value={confirmPassword}
               onChange={(e) => setConfirmPassword(e.target.value)}
-              placeholder="Re-enter password"
+              placeholder="Confirm Password"
               className={inputClass}
             />
           </div>
@@ -159,16 +161,17 @@ export default function SignupPage() {
         <button
           type="submit"
           disabled={submitting}
-          className="h-10 w-full rounded-xl bg-[#4F46E5] hover:bg-[#4338CA] text-sm font-semibold text-white shadow-sm shadow-indigo-600/20 disabled:opacity-50 transition cursor-pointer"
+          className="h-10.5 w-full rounded-xl erp-btn-gradient text-sm font-bold text-white disabled:opacity-50 transition inline-flex items-center justify-center gap-2 cursor-pointer mt-1"
         >
-          {submitting ? 'Creating account…' : 'Sign Up'}
+          <UserPlus className="w-4 h-4" />
+          <span>{submitting ? 'Creating account…' : 'Create Account'}</span>
         </button>
       </form>
 
-      <p className="text-center text-xs text-slate-600">
+      <p className="mt-4 text-center text-xs text-[#77738D]">
         Already have an account?{' '}
-        <Link href="/login" className="font-semibold text-[#4F46E5] hover:text-[#4338CA] hover:underline">
-          Sign in
+        <Link href="/login" className="font-bold text-[#5018B5] hover:text-[#7028E4] hover:underline">
+          Sign In
         </Link>
       </p>
     </AuthLayout>

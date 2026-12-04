@@ -76,7 +76,7 @@ export function generatePdfReport(report, filters) {
     document.on('data', (chunk) => chunks.push(chunk));
     document.on('error', reject);
     document.on('end', () => resolve(Buffer.concat(chunks)));
-    document.fontSize(18).text(`ERP DOST — ${report.title}`);
+    document.fontSize(18).fillColor('#351078').text(`ERP DOST — Stitching Unit: ${report.title}`);
     document.moveDown(0.4).fontSize(9).fillColor('#555555')
       .text(`Generated: ${new Date().toISOString()} | Date range: ${filters.from || 'Beginning'} to ${filters.to || 'Current'}${filters.branch ? ` | Branch: ${filters.branch}` : ''}`);
     document.moveDown().fillColor('#111111').fontSize(8);

@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap');
 @import "tailwindcss";
 
 @custom-variant dark (&:where(.dark, .dark *));
@@ -6,18 +6,29 @@
 @theme {
   --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
   --font-mono: 'JetBrains Mono', monospace;
-  --color-navy-950: #0B0F19;
-  --color-navy-900: #0F172A;
-  --color-navy-800: #1E293B;
-  --color-indigo-600: #4F46E5;
-  --color-indigo-700: #4338CA;
-  --color-violet-600: #7C3AED;
+  --font-script: 'Dancing Script', 'Segoe Script', cursive;
+  --color-navy-950: #160936;
+  --color-navy-900: #210D50;
+  --color-navy-800: #351078;
+  --color-indigo-50: #F3EDFF;
+  --color-indigo-100: #E8DCFF;
+  --color-indigo-200: #DDD4EF;
+  --color-indigo-300: #C4A7F5;
+  --color-indigo-400: #9747FF;
+  --color-indigo-500: #7028E4;
+  --color-indigo-600: #7028E4;
+  --color-indigo-700: #5018B5;
+  --color-indigo-800: #351078;
+  --color-indigo-900: #210D50;
+  --color-violet-500: #9747FF;
+  --color-violet-600: #7028E4;
+  --color-violet-700: #5018B5;
   --color-teal-600: #0D9488;
-  --color-surface-page: #F8FAFC;
+  --color-surface-page: #F3EDFF;
   --color-surface-card: #FFFFFF;
-  --color-text-main: #0F172A;
-  --color-text-muted: #64748B;
-  --color-border-subtle: #E2E8F0;
+  --color-text-main: #190B3F;
+  --color-text-muted: #77738D;
+  --color-border-subtle: #DDD4EF;
   --color-erp-success: #059669;
   --color-erp-warning: #D97706;
   --color-erp-danger: #DC2626;
@@ -25,38 +36,44 @@
 }
 
 /* ════════════════════════════════════════════════════════════════════════════
-   ERP DOST — Premium Design System
-   Deep navy sidebar · Lavender-blue main BG · Flowing wave/floral shapes
-   Purple, electric blue, cyan, mint, peach, pink accents
+   ERP DOST — Stitching Unit Design System
+   Deep purple sidebar · Light lavender main BG · Reference purple accents
    ════════════════════════════════════════════════════════════════════════════ */
 
 :root {
-  --primary-navy: #0F172A;
-  --deep-navy: #0B0F19;
-  --primary-indigo: #6366F1;
-  --primary-indigo-deep: #4F46E5;
-  --secondary-violet: #7C3AED;
+  --primary-navy: #210D50;
+  --deep-navy: #160936;
+  --primary-indigo: #7028E4;
+  --primary-indigo-deep: #5018B5;
+  --secondary-violet: #9747FF;
+  --brand-purple: #7028E4;
+  --brand-royal: #5018B5;
+  --brand-deep: #351078;
+  --brand-dark: #210D50;
+  --brand-violet: #9747FF;
+  --brand-lavender: #C4A7F5;
+  --brand-lavender-light: #F3EDFF;
   --accent-teal: #0D9488;
   --accent-cyan: #06B6D4;
   --accent-mint: #34D399;
   --accent-peach: #FB923C;
   --accent-pink: #F472B6;
-  --bg-page: #EEF2FF;
-  --bg-page-alt: #E8EDFB;
+  --bg-page: #F3EDFF;
+  --bg-page-alt: #EDE5FF;
   --bg-card: #FFFFFF;
-  --bg-card-hover: #FAFBFF;
-  --text-main: #1E1B4B;
-  --text-secondary: #312E81;
-  --text-muted: #6366F1;
-  --text-body: #475569;
-  --border-card: rgba(129, 140, 248, 0.18);
-  --border-input: rgba(129, 140, 248, 0.25);
-  --shadow-card: 0 2px 12px rgba(99, 102, 241, 0.06), 0 1px 3px rgba(15, 23, 42, 0.04);
-  --shadow-card-hover: 0 8px 30px rgba(99, 102, 241, 0.1), 0 2px 8px rgba(15, 23, 42, 0.05);
-  --gradient-primary: linear-gradient(135deg, #6366F1 0%, #7C3AED 50%, #A78BFA 100%);
-  --gradient-header: linear-gradient(135deg, #EEF2FF 0%, #E0E7FF 50%, #EDE9FE 100%);
-  --gradient-wave-1: linear-gradient(135deg, rgba(99, 102, 241, 0.06) 0%, rgba(124, 58, 237, 0.04) 100%);
-  --gradient-wave-2: linear-gradient(135deg, rgba(167, 139, 250, 0.05) 0%, rgba(6, 182, 212, 0.03) 100%);
+  --bg-card-hover: #FAF8FF;
+  --text-main: #190B3F;
+  --text-secondary: #351078;
+  --text-muted: #77738D;
+  --text-body: #4A4463;
+  --border-card: rgba(112, 40, 228, 0.14);
+  --border-input: #DDD4EF;
+  --shadow-card: 0 4px 20px rgba(80, 24, 181, 0.08), 0 1px 3px rgba(33, 13, 80, 0.05);
+  --shadow-card-hover: 0 10px 30px rgba(112, 40, 228, 0.14), 0 2px 8px rgba(33, 13, 80, 0.06);
+  --gradient-primary: linear-gradient(135deg, #9747FF 0%, #7028E4 45%, #351078 100%);
+  --gradient-header: linear-gradient(135deg, #F3EDFF 0%, #ECE2FF 50%, #F7F2FF 100%);
+  --gradient-wave-1: linear-gradient(135deg, rgba(151, 71, 255, 0.08) 0%, rgba(112, 40, 228, 0.04) 100%);
+  --gradient-wave-2: linear-gradient(135deg, rgba(196, 167, 245, 0.08) 0%, rgba(80, 24, 181, 0.03) 100%);
   --radius-card: 1rem;
   --radius-btn: 0.75rem;
   --radius-input: 0.625rem;
@@ -64,14 +81,28 @@
 
 /* ─── Global Reset & Body ─────────────────────────────────────────────── */
 body {
-  background: linear-gradient(160deg, #EEF2FF 0%, #E8EDFB 35%, #F0EEFF 60%, #EEF2FF 100%);
-  color: #1E293B;
+  background: linear-gradient(160deg, #F3EDFF 0%, #EFE7FF 45%, #F7F3FF 100%);
+  color: #190B3F;
   font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   margin: 0;
   padding: 0;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   min-height: 100vh;
+}
+
+.erp-btn-gradient {
+  background: linear-gradient(135deg, #9747FF 0%, #7028E4 45%, #351078 100%);
+  box-shadow: 0 10px 24px -6px rgba(112, 40, 228, 0.48);
+}
+
+.erp-btn-gradient:hover:not(:disabled) {
+  background: linear-gradient(135deg, #A35CFF 0%, #7A32EE 45%, #441696 100%);
+  box-shadow: 0 14px 28px -6px rgba(112, 40, 228, 0.58);
+}
+
+.font-tagline {
+  font-family: 'Dancing Script', 'Segoe Script', cursive;
 }
 
 /* ─── Global Pointer Cursor Enforcement ────────────────────────────────── */

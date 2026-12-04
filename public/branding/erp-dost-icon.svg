@@ -1,16 +1,15 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 84" fill="none">
   <defs>
-    <linearGradient id="erpdostGrad" x1="6" y1="4" x2="58" y2="60" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#4F46E5"/>
-      <stop offset="100%" stop-color="#4338CA"/>
+    <linearGradient id="hangerGrad" x1="12" y1="8" x2="108" y2="76" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#9747FF" />
+      <stop offset="48%" stop-color="#7028E4" />
+      <stop offset="100%" stop-color="#351078" />
     </linearGradient>
   </defs>
-  <rect x="4" y="4" width="56" height="56" rx="16" fill="url(#erpdostGrad)"/>
-  <!-- Folded fabric panel -->
-  <path d="M18 22C18 19.8 19.8 18 22 18H40L46 24V42C46 44.2 44.2 46 42 46H22C19.8 46 18 44.2 18 42V22Z" fill="#EEF2FF" fill-opacity="0.16" stroke="#FFFFFF" stroke-width="2.4" stroke-linejoin="round"/>
-  <path d="M38 18V26H46" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
-  <!-- Running stitch seam -->
-  <path d="M23 30H35M23 36H41M23 41H31" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="3.5 3.5"/>
-  <!-- Needle eye accent -->
-  <circle cx="40.5" cy="30.5" r="2.5" fill="#A5B4FC"/>
+  <!-- Hanger hook -->
+  <path d="M53.5 21.5C53.5 14.6 58.2 10 64 10C69.5 10 73.5 14.2 73.5 19.2C73.5 23.8 70.1 26.8 64.5 29.3C61.6 30.6 60 32.1 60 35" stroke="url(#hangerGrad)" stroke-width="5.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Outer hanger body -->
+  <path d="M60 35.5C54 35.5 16 55.2 11.5 60.5C8.5 64 10.8 70 16.5 71C31 73.5 89 73.5 103.5 71C109.2 70 111.5 64 108.5 60.5C104 55.2 66 35.5 60 35.5Z" stroke="url(#hangerGrad)" stroke-width="5.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Inner subtle contour on bottom bar -->
+  <path d="M23 64.5C42 66.8 78 66.8 97 64.5" stroke="#9747FF" stroke-opacity="0.4" stroke-width="2.2" stroke-linecap="round"/>
 </svg>

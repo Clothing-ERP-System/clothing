@@ -1,6 +1,7 @@
 'use client';
 
 import React from 'react';
+import Image from 'next/image';
 import Modal from './Modal';
 import BarcodeRenderer from './BarcodeRenderer';
 import { Printer, CheckCircle } from 'lucide-react';
@@ -18,8 +19,9 @@ export default function ReceiptModal({ isOpen, onClose, transaction }) {
         {/* Printable Receipt Paper */}
         <div id="printable-pos-receipt" className="w-full bg-white p-5 border border-dashed border-slate-300 rounded-lg text-slate-800 font-mono text-xs">
           <div className="text-center mb-3">
-            <h2 className="text-sm font-bold text-slate-900 tracking-wider">ERPDOST</h2>
-            <p className="text-[11px] text-slate-600">STITCHING & PRODUCTION UNIT</p>
+            <Image src="/branding/erp-dost-icon.svg" alt="ERP DOST" width={32} height={22} unoptimized className="w-8 h-6 mx-auto mb-1" />
+            <h2 className="text-sm font-bold text-[#210D50] tracking-wider">ERP DOST</h2>
+            <p className="text-[11px] text-[#5018B5] font-semibold">STITCHING UNIT</p>
             <div className="border-b border-dashed border-slate-300 my-2"></div>
             <div className="flex justify-between text-[11px]">
               <span>Receipt: {transaction.receiptNumber}</span>
